@@ -1,0 +1,7 @@
+# Keeps notebook outputs (which can contain participant-level data) out of git.
+#   pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout

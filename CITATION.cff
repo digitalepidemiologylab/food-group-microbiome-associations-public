@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated article."
+title: "Food-specific associations with the gut microbiome depend on consumption frequency and amount"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/digitalepidemiologylab/food-group-microbiome-associations-public"
+authors:
+  - given-names: Rohan
+    family-names: Singh
+    affiliation: "Digital Epidemiology Lab, EPFL, Lausanne, Switzerland"
+  - given-names: Kathryn Jane
+    family-names: Burton-Pimentel
+    affiliation: "Agroscope, Bern, Switzerland"
+  - given-names: Marcel
+    family-names: Salathé
+    affiliation: "Digital Epidemiology Lab, EPFL, Lausanne, Switzerland"
+keywords:
+  - gut microbiome
+  - diet
+  - food groups
+  - fermented foods
+  - digital cohort
+# Once the article is published, add a `preferred-citation:` block (type: article,
+# journal, year, doi) and the Zenodo DOI of this release under `identifiers:`.

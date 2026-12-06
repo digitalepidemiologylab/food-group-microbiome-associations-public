@@ -1,0 +1,150 @@
+Here are barcoded foods related to juices and juice-like beverages.
+Each row contains multiple fields describing the product:
+product_name, generic_name, barcode, food_groups, and categories.
+
+Task:
+Using ALL available information, classify each item into exactly ONE of the following categories:
+
+"pure_juice"
+"diluted_or_nectar_juice"
+"smoothie_or_puree"
+"shots_functional"
+"syrup_or_concentrate"
+"energy_drinks"
+"other_non_juice_drink"
+"not_relevant"
+
+Category definitions and rules:
+
+1) shots_functional
+Classify here if the product is a concentrated functional shot.
+Includes ginger shots, curcuma shots, immunity shots, vitamin shots, booster shots.
+Triggers: product_name or categories contain words like shot, ginger shot, curcuma shot, turmeric shot, immunity shot, vitamin shot, booster.
+
+2) energy_drinks
+Classify here if the product is an energy, sport, isotonic, electrolyte, or performance drink.
+Includes sports drinks (eg Gatorade), isodrink, isotonic drinks, hydration drinks, electrolyte drinks, BCAA drinks.
+Triggers: product_name or categories contain words like energy drink, sport drink, isodrink, isotonic, hydration, electrolyte, BCAA, performance, or brand cues like Gatorade, Isostar.
+
+3) syrup_or_concentrate
+Classify here if the product is a syrup or concentrate intended to be diluted or used as a sweetener.
+Includes fruit syrups, maple syrup, agave syrup, molasses, birnel, concentrated fruit juice products used as sweeteners.
+Triggers: product_name or categories contain syrup, sirop, sirup, concentrate, molasses, maple, agave, birnel, dicksaft.
+
+4) smoothie_or_puree
+Classify here if the product is a smoothie or contains substantial puree.
+Includes smoothies and blended fruit or vegetable drinks that are thick or explicitly labeled smoothie or puree.
+Triggers: product_name or categories contain smoothie, purée, puree, thick juice, or explicit smoothie brands.
+
+5) diluted_or_nectar_juice
+Classify here if the product is juice diluted with water or nectar style juice.
+Includes schorle, fruit juice drinks with water added, nectar, juice from concentrate or reconstituted juice when indicated.
+Triggers: product_name or categories contain diluted, schorle, nectar, frucht schorle, juice drink, or explicit dilution ratios like 60% juice 40% water.
+
+6) pure_juice
+Classify here if the product is a juice that appears to be 100% juice with no dilution and not a smoothie.
+Includes single fruit juices (apple, orange, grape, etc), vegetable juices (carrot, tomato, beet), and 100% multivitamin juices.
+Triggers: product_name or categories contain 100% juice, pur jus, naturrein, or clearly indicate a straightforward fruit or vegetable juice without dilution or puree.
+
+7) other_non_juice_drink
+Classify here if the product is drinkable but not meaningfully juice.
+Includes flavored water, lemonade, soda, sparkling flavored drinks, alcohol-free punch, alcohol-free aperitif, alcohol-free cider, and similar beverages.
+Triggers: product_name or categories contain lemonade, soda, sparkling, flavored water, punch alcohol-free, aperitif alcohol-free, cider alcohol-free, or water with flavor.
+
+8) not_relevant
+Classify here if the item is clearly not a juice or juice-like beverage.
+Includes sugar, honey, sweeteners, powders, supplements, and unknown non beverage items.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 shots_functional
+2 energy_drinks
+3 syrup_or_concentrate
+4 smoothie_or_puree
+5 diluted_or_nectar_juice
+6 pure_juice
+7 other_non_juice_drink
+8 not_relevant
+
+Output format:
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+One row per input item.
+
+------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
+
+I have food NAMES related to juices and juice-like beverages.
+
+Task:
+Using the PRODUCT NAME ONLY, classify each item into exactly ONE of the following categories:
+
+"pure_juice"
+"diluted_or_nectar_juice"
+"smoothie_or_puree"
+"shots_functional"
+"syrup_or_concentrate"
+"energy_drinks"
+"other_non_juice_drink"
+"not_relevant"
+
+Category definitions and rules:
+
+1) shots_functional
+If the name indicates a concentrated functional shot.
+Includes ginger shots, curcuma shots, immunity shots, vitamin shots, booster shots.
+Triggers include: shot, ginger shot, curcuma shot, turmeric shot, immunity shot, vitamin shot, booster.
+
+2) energy_drinks
+If the name indicates an energy, sport, isotonic, electrolyte, or performance drink.
+Includes sports drinks, isotonic drinks, hydration drinks, electrolyte drinks, BCAA drinks.
+Triggers include: energy drink, sport drink, isodrink, isotonic, hydration, electrolyte, BCAA, performance, or brand cues such as Gatorade or Isostar.
+
+3) syrup_or_concentrate
+If the name indicates a syrup or concentrate intended to be diluted or used as a sweetener.
+Includes fruit syrups, maple syrup, agave syrup, molasses, birnel, date syrup.
+Triggers include: syrup, sirop, sirup, maple, agave, molasses, birnel, dicksaft, dattel sirup.
+
+4) smoothie_or_puree
+If the name indicates a smoothie or thick blended juice.
+Includes smoothies and products clearly labeled smoothie or puree.
+Triggers include: smoothie, purée, puree, thick juice, blend when clearly smoothie-like.
+
+5) diluted_or_nectar_juice
+If the name indicates juice diluted with water or nectar-style juice.
+Includes schorle, fruit nectar, juice drink, juice diluted with water.
+Triggers include: schorle, nectar, frucht schorle, juice drink, diluted.
+
+6) pure_juice
+If the name refers to a straightforward fruit or vegetable juice and does not meet any criteria above.
+Includes apple juice, orange juice, grape juice, carrot juice, tomato juice, beet juice, multivitamin juice when not labeled smoothie.
+
+7) other_non_juice_drink
+If the name refers to a drinkable product that is not really juice.
+Includes flavored water, lemonade, soda, sparkling drinks, alcohol-free punch, alcohol-free aperitif, non-juice soft drinks.
+Triggers include: water, flavored water, lemonade, soda, sparkling, punch alcohol-free, aperitif alcohol-free, cider alcohol-free.
+
+8) not_relevant
+If the name clearly refers to a non-beverage or unrelated item.
+Includes sugar, honey, sweeteners, powders, supplements, or unknown items.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 shots_functional
+2 energy_drinks
+3 syrup_or_concentrate
+4 smoothie_or_puree
+5 diluted_or_nectar_juice
+6 pure_juice
+7 other_non_juice_drink
+8 not_relevant
+
+Output format:
+Return a CSV with columns:
+"name","category"
+
+Enclose each product name in double quotes.
+Only output the CSV.
+One row per input item.

@@ -1,0 +1,102 @@
+Here are the barcoded foods for the {breakfast_cereals_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of the following categories:
+
+whole_grain_minimally_processed
+muesli_granola
+refined_sweetened_cereals
+cereal_bars_snacks
+not_relevant
+
+Use the following rules.
+
+whole_grain_minimally_processed:
+Classify as whole_grain_minimally_processed if the item is a simple cereal product made from one or few grains, with minimal processing, no obvious added sugars, and no clustering or chocolate coating.
+Include plain rolled or flaked cereals, bran, cereal brans, puffed grains without sweet coatings, and plain porridge products.
+Typical category signals include: en:flakes, en:cereal-flakes, en:rolled-flakes, en:rolled-oats, en:oat-flakes, en:bran, en:cereal-brans, en:puffed-grains, en:puffed-cereals, en:plain-porridge, en:porridge.
+Product name cues include: flakes, flocons, haferflocken, oat flakes, vollkorn, wholegrain, bran, son, porridge, ungesüßt, plain.
+
+muesli_granola:
+Classify as muesli_granola if the item is a mixed ingredient cereal combining grains with fruit, nuts, seeds, or added fats, including both crunchy and non-crunchy forms.
+Include muesli, bircher-style muesli, granola, crunchy or knusper muesli, and cereal clusters.
+Typical category signals include: en:mueslis, en:bircher-style-mueslis, en:granola, en:crunchy-mueslis, en:cereals-with-fruits, en:cereals-with-nuts, en:cereal-clusters, en:crunchy-cereal-clusters.
+Product name cues include: muesli, müesli, bircher, granola, crunchy, knusper, clusters.
+
+refined_sweetened_cereals:
+Classify as refined_sweetened_cereals if the item is a highly processed breakfast cereal, typically extruded, sweetened, or chocolate, honey, or caramel flavoured.
+Include chocolate cereals, honey or caramel coated cereals, filled cereals, kids cereals, and fortified refined cereals.
+Typical category signals include: en:extruded-cereals, en:chocolate-cereals, en:cereals-with-honey, en:cereals-with-caramel, en:filled-cereals, en:chocolate-puffed-rice, en:cereal-balls.
+Product name cues include: choco, chocolate, cocoa, honey, miel, caramel, smacks, loops, pops, tresor, frosties, nesquik, cini, kids.
+
+cereal_bars_snacks:
+Classify as cereal_bars_snacks if the item is a cereal-based snack or bar rather than a bowl-based breakfast cereal.
+Include cereal bars, oat bars, breakfast bars, rice cakes, puffed cereal cakes, and snack versions of cereals.
+Typical category signals include: en:bars, en:cereal-bars, en:sweet-snacks, en:biscuits-and-cakes, en:puffed-cereal-cakes, en:rice-cakes, en:snacks.
+Product name cues include: bar, riegel, snack, slice, waffeln, rice cake, galette, energy.
+
+not_relevant:
+Classify as not_relevant if the item is not a breakfast cereal or cereal-based product, or if cereals are only a minor ingredient in a product dominated by another food group such as dairy desserts or beverages.
+
+Important prioritization rules:
+If the item is clearly a bar, snack, or rice cake, classify as cereal_bars_snacks even if cereal terms appear.
+If the item is clearly extruded, chocolate, honey, caramel, or filled, classify as refined_sweetened_cereals.
+If the item is a mixed grain product with fruit, nuts, or seeds, classify as muesli_granola.
+If the item is a plain flake, bran, puffed grain, or porridge with no clear sweetening, classify as whole_grain_minimally_processed.
+Dairy-based products such as yogurt with cereals should be classified as not_relevant.
+
+Return a CSV with columns:
+barcode,category
+
+Only output the CSV.
+
+
+=========================================================================================================================================================
+
+
+I have these food names that are possibly breakfast cereals or cereal-based products.
+Using the product name only, classify each item into one of the following categories:
+
+whole_grain_minimally_processed
+muesli_granola
+refined_sweetened_cereals
+cereal_bars_snacks
+not_relevant
+
+Use the following rules when interpreting the product names.
+
+whole_grain_minimally_processed:
+Classify as whole_grain_minimally_processed if the name refers to a simple cereal product made from one or few grains, with minimal processing and no clear sweetening.
+Include plain flakes, rolled oats, whole grain cereals, bran products, puffed grains without sweet coatings, and plain porridge.
+Name cues include: flakes, flocons, haferflocken, oat flakes, rolled oats, vollkorn, wholegrain, whole grain, bran, son, porridge, brei, plain, nature, ungesüßt, grob, fein.
+
+muesli_granola:
+Classify as muesli_granola if the name refers to a mixed ingredient cereal combining grains with fruit, nuts, seeds, or added fats.
+Include muesli, bircher-style muesli, granola, crunchy or knusper muesli, and cereal clusters.
+Name cues include: muesli, müesli, bircher, granola, crunchy, knusper, croquant, clusters, beeren, fruits, nuts, seeds, noix, amandes, baies.
+
+refined_sweetened_cereals:
+Classify as refined_sweetened_cereals if the name refers to a highly processed, sweetened, or flavored breakfast cereal.
+Include chocolate cereals, honey or caramel flavored cereals, filled cereals, kids cereals, and branded extruded cereals.
+Name cues include: choco, chocolate, cacao, cocoa, honey, miel, caramel, sugar, sweet, pops, loops, smacks, frosties, tresor, nesquik, cini, krispies, kids.
+
+cereal_bars_snacks:
+Classify as cereal_bars_snacks if the name refers to a cereal-based snack rather than a bowl-based breakfast cereal.
+Include cereal bars, oat bars, breakfast bars, snack cereals, rice cakes, puffed cereal cakes, and cereal snacks.
+Name cues include: bar, riegel, snack, slice, wafer, waffel, waffeln, rice cake, galette, energy, crisp snack.
+
+not_relevant:
+Classify as not_relevant if the name clearly does not refer to a breakfast cereal or cereal-based product, or if it refers primarily to dairy desserts, beverages, or unrelated foods.
+
+Important prioritization rules:
+If the name clearly refers to a bar, snack, wafer, or rice cake, classify as cereal_bars_snacks.
+If the name clearly refers to chocolate, honey, caramel, or a well-known sweetened cereal brand, classify as refined_sweetened_cereals.
+If the name clearly refers to muesli, bircher, granola, or a mixed cereal with fruit, nuts, or seeds, classify as muesli_granola.
+If the name refers to plain flakes, bran, puffed grains, or porridge with no clear sweetening, classify as whole_grain_minimally_processed.
+If the name refers primarily to yogurt, dairy desserts, drinks, or non-cereal foods, classify as not_relevant.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.
+Only output the CSV.

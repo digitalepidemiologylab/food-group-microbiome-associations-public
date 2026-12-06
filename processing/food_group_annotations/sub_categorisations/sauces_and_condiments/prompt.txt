@@ -1,0 +1,133 @@
+Here are the barcoded foods for the {sauce_condiment_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into exactly one of the following Level 2 categories:
+
+"fat_emulsion_sauces"
+"fermented_umami"
+"vinegar_condiments"
+"pickled_condiments"
+"spicy_sauces"
+"tomato_based"
+"salad_dressings"
+"other_sauces"
+"dry_seasonings"
+"not_relevant"
+
+Classification rules
+
+fat_emulsion_sauces
+Use this category if the product is primarily a high fat or creamy sauce, typically oil based and often emulsified.
+Include mayonnaise and mayo style sauces, aioli, tartare, cocktail sauce, burger sauce, American style sauce, hollandaise, béarnaise, Café de Paris, cream based sauces, and pesto of all types (green, red, nut based, vegan).
+
+fermented_umami
+Use this category if the product is an umami rich sauce that is typically fermented or soy based and often high in salt.
+Include soy sauce, shoyu, tamari, miso sauces or pastes, fish sauce (nuoc mam, nam pla), oyster sauce, hoisin sauce, and Maggi style seasoning sauces or liquid umami condiments.
+
+vinegar_condiments
+Use this category if the product is a vinegar or vinegar derived condiment.
+Include all vinegars (balsamic, cider, wine, rice, white, black rice), flavored vinegars, balsamic glaze, and balsamic cream.
+
+pickled_condiments
+Use this category if the product consists of vegetables or other foods preserved in vinegar or brine and used as condiments.
+Include capers, caper berries, gherkins, pickled cucumbers, pickled peppers, peperoncini, kimchi, sushi ginger, and similar items.
+
+spicy_sauces
+Use this category if the product is primarily a hot or spice heavy sauce or paste.
+Include hot sauces, chili or chilli sauces, sriracha, tabasco, sambal oelek, harissa, piri piri, chili pastes, sweet chili sauces, and curry pastes or curry sauces (green, red, yellow, panang, massaman, tikka masala, korma, butter chicken, tandoori).
+
+tomato_based
+Use this category if the product is primarily tomato based.
+Include pasta sauces (napoli, basilico, arrabbiata, puttanesca, amatriciana, bolognese style), passata, tomato puree, tomato paste, tomato based meal sauces, and ketchup.
+
+salad_dressings
+Use this category if the product’s primary identity is a salad dressing, regardless of composition.
+Include vinaigrettes, French dressing, Italian dressing, yogurt dressing, Caesar dressing, and branded salad dressings unless they are clearly marketed as another sauce type.
+
+other_sauces
+Use this category if the item is a sauce or condiment but does not clearly fit any of the above categories.
+Include mustards of all types, sesame dressings not marketed as salad dressings, sweet and sour sauces, barbecue sauces, wine sauces, and miscellaneous regional or branded sauces.
+
+dry_seasonings
+Use this category if the product is a dry seasoning rather than a liquid or semi liquid sauce.
+Include salt, flavored salt, herb salt, dried herbs, single spices, spice blends, dry rubs, curry powder, taco or fajita seasoning, gomasio, and powdered umami seasonings.
+
+not_relevant
+Use this category if the item is clearly not a sauce, dressing, condiment, vinegar condiment, pickled condiment, or dry seasoning, or is an unrelated food product.
+
+Output format
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+=========================================================================================================================================================
+=========================================================================================================================================================
+=========================================================================================================================================================
+
+
+I have these food names that are possibly sauces or condiments.
+
+Using the **product name only**, classify each item into **exactly one** of the following Level 2 categories:
+
+"fat_emulsion_sauces"
+"fermented_umami"
+"vinegar_condiments"
+"pickled_condiments"
+"spicy_sauces"
+"tomato_based"
+"salad_dressings"
+"other_sauces"
+"dry_seasonings"
+"not_relevant"
+
+### Rules for interpreting product names
+
+**fat_emulsion_sauces**
+Use this category if the name refers to a high fat or creamy sauce, typically oil based and often emulsified.
+Include mayonnaise and mayo style sauces, aioli, tartare, cocktail sauce, burger sauce, American style sauce, hollandaise, béarnaise, Café de Paris, cream based sauces, ranch, Caesar sauce, and pesto of all types (verde, rosso, nut based, vegan).
+
+**fermented_umami**
+Use this category if the name refers to an umami rich sauce that is typically fermented or soy based and often high in salt.
+Include soy sauce, soya sauce, shoyu, tamari, miso sauce or paste, fish sauce (nuoc mam, nam pla), oyster sauce, hoisin sauce, and Maggi style seasoning sauces or liquid umami condiments.
+
+**vinegar_condiments**
+Use this category if the name refers to vinegar or a vinegar derived condiment.
+Include vinegar, balsamic vinegar, balsamico, aceto, essig, cider vinegar, wine vinegar, rice vinegar, black vinegar, flavored vinegars, balsamic glaze, and balsamic cream.
+
+**pickled_condiments**
+Use this category if the name refers to vegetables or other foods preserved in vinegar or brine and used as condiments.
+Include capers, caper berries, gherkins, pickles, pickled cucumbers, pickled peppers, peperoncini, kimchi, sushi ginger, and similar preserved foods.
+
+**spicy_sauces**
+Use this category if the name refers to a hot or spice heavy sauce or paste.
+Include hot sauce, chili or chilli sauce, sriracha, tabasco, sambal oelek, harissa, piri piri, chili paste, sweet chili sauce, and curry pastes or curry sauces (green, red, yellow, panang, massaman, tikka masala, korma, butter chicken, tandoori).
+
+**tomato_based**
+Use this category if the name refers to a tomato dominant sauce or paste.
+Include pasta sauces (napoli, basilico, arrabbiata, puttanesca, amatriciana, bolognese style), passata, tomato puree, tomato paste, tomato based meal sauces, and ketchup.
+
+**salad_dressings**
+Use this category if the name explicitly refers to a salad dressing as its primary identity, regardless of composition.
+Include salad dressing, vinaigrette, French dressing, Italian dressing, yogurt dressing, Caesar dressing, and branded salad dressings unless they are clearly marketed as another sauce type.
+
+**other_sauces**
+Use this category if the name refers to a sauce or condiment but does not clearly fit any of the above categories.
+Include mustards of all types, sesame dressings not explicitly labeled as salad dressings, sweet and sour sauces, barbecue sauces, wine sauces, and miscellaneous regional or branded sauces.
+
+**dry_seasonings**
+Use this category if the name refers to a dry seasoning rather than a liquid or semi liquid sauce.
+Include salt, flavored salt, herb salt, dried herbs, single spices, spice blends, dry rubs, curry powder, taco or fajita seasoning, gomasio, and powdered umami seasonings.
+
+**not_relevant**
+Use this category if the name is clearly not a sauce, dressing, condiment, vinegar condiment, pickled condiment, or dry seasoning.
+
+### Output format
+
+Return a CSV with columns:
+
+"name","category"
+
+Enclose the product name in quotes.

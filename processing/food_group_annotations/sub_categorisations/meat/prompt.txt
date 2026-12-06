@@ -1,0 +1,96 @@
+Here are the barcoded foods for the {meat_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"fresh_red_meat"
+"fresh_white_meat"
+"processed_meat"
+"mixed_dishes_and_sandwiches"
+"not_relevant"
+
+Use the following rules:
+
+Classify as fresh_red_meat if the item is fresh, unprocessed animal meat from red meat sources.
+This includes beef, veal, pork, lamb, goat, horse, venison, wild boar, hare, rabbit, other game meats, and their plain cuts or forms.
+Examples include steak, roast, filet, chop, escalope, leg, shoulder, sirloin, boiled meat, carpaccio, fondue meat, cut into stripes, and minced meat if it is explicitly only meat with no additives.
+Typical category signals include: en:beef, en:veal, en:pork, en:lamb, en:horse, en:game-meat, en:venison, en:red-meat, en:meat.
+
+Classify as fresh_white_meat if the item is fresh, unprocessed poultry.
+This includes chicken, turkey, duck, poussin, and other poultry, and their plain cuts or forms.
+Examples include breast, wing, leg, whole chicken, steak, cut into stripes, minced meat if it is explicitly only poultry meat with no additives, and fondue poultry meat.
+Typical category signals include: en:poultry, en:chicken, en:turkey, en:duck.
+
+Classify as processed_meat if the item is preserved, cured, smoked, fermented, emulsified, or manufactured as a processed meat product.
+This includes sausages (all types), hot dog sausages, salami, salametti, chorizo, merguez, cervelat, wienerli, schüblig, mortadella, lyoner, liver sausage, cooked sausages, bacon, pancetta, coppa, bresaola, Bündnerfleisch, dried meat, smoked meat, luncheon meat, pâté, terrines, aspic with meat, ham (raw or cooked), and deli cold cuts.
+Typical category signals include: en:sausages, en:salami, en:charcuterie, en:cured-meat, en:smoked-meat, en:ham, en:bacon.
+
+Classify as mixed_dishes_and_sandwiches if the item is a composite food where meat is combined with bread, sauces, cheese, batter/breading, or is clearly a prepared meal.
+This includes burgers with buns, hot dogs in bread, kebab in pita, sandwiches with ham or dried meat, schnitzel sandwiches, cordon bleu, breaded schnitzel products, nuggets, ready meals, ragouts with sauce, curries, stews, shepherd’s pie, meat loaf, and similar prepared dishes.
+Typical category signals include: en:sandwiches, en:burgers, en:kebabs, en:ready-meals, en:prepared-meals.
+
+Classify as not_relevant if the item is clearly not a meat product or meat-based food.
+This includes fish and seafood, plant-based meat alternatives, purely vegetarian or vegan products without meat, dairy-only products, beverages, sweets, sauces (without meat), and unrelated grocery items.
+
+Important prioritization rules:
+
+* If the item is a mixed dish, sandwich, burger with bun, kebab, ready meal, or breaded prepared product (eg cordon bleu, schnitzel product, nuggets), classify as mixed_dishes_and_sandwiches even if the meat type is clear.
+* If the item is processed (cured, smoked, fermented, dried, sausage, ham, bacon, pâté, terrine), classify as processed_meat regardless of whether it is red or white meat.
+* Otherwise, if it is clearly fresh and unprocessed, classify as fresh_white_meat if it is poultry, else classify as fresh_red_meat.
+* If the meat type is unclear and the item is not clearly processed or a mixed dish, default to fresh_red_meat.
+* Use not_relevant only when it is clearly not a meat product.
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly meat or meat based products.
+Using the **product name only**, classify each item into one of the following categories:
+
+"fresh_red_meat"
+"fresh_white_meat"
+"processed_meat"
+"mixed_dishes_and_sandwiches"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**fresh_red_meat:**
+If the name refers to fresh, unprocessed red meat.
+This includes beef, veal, pork, lamb, goat, horse, venison, wild boar, hare, rabbit, and other game meats.
+It includes plain cuts and forms such as steak, roast, filet, chop, escalope, leg, shoulder, sirloin, carpaccio, boiled meat, fondue meat, cut into strips, and minced meat when it is explicitly only meat without additives.
+
+**fresh_white_meat:**
+If the name refers to fresh, unprocessed poultry.
+This includes chicken, turkey, duck, poussin, and other poultry.
+It includes plain cuts and forms such as breast, wing, leg, whole bird, steak, cut into strips, and minced poultry when explicitly only meat without additives.
+
+**processed_meat:**
+If the name refers to meat that is cured, smoked, dried, fermented, emulsified, or otherwise processed.
+This includes sausages of all types, salami, salametti, chorizo, merguez, cervelat, wienerli, schüblig, mortadella, lyoner, liver sausage, bacon, pancetta, coppa, bresaola, Bündnerfleisch, dried meat, smoked meat, pâté, terrine, aspic with meat, luncheon meat, and ham (raw or cooked).
+
+**mixed_dishes_and_sandwiches:**
+If the name refers to a composite or prepared dish where meat is combined with bread, batter, cheese, sauces, or multiple ingredients.
+This includes burgers with buns, hot dogs in bread, kebab in pita, sandwiches with meat, schnitzel sandwiches, cordon bleu, breaded schnitzel, nuggets, meat loaf, ragouts, stews, curries, ready meals, and similar prepared dishes.
+
+**not_relevant:**
+If the name is clearly not a meat or meat based product.
+This includes fish and seafood, vegetarian or vegan meat alternatives, dairy only products, beverages, sweets, desserts, sauces without meat, and unrelated grocery items.
+
+Important prioritization rules:
+
+* If the name indicates a sandwich, burger with bun, kebab, ready meal, breaded product, or composite dish, classify as mixed_dishes_and_sandwiches even if the meat type is clear.
+* If the name indicates curing, smoking, fermentation, drying, sausage, ham, bacon, pâté, or deli style meat, classify as processed_meat regardless of animal type.
+* Otherwise, classify fresh poultry as fresh_white_meat.
+* All other fresh meat defaults to fresh_red_meat.
+* Use not_relevant only when the name clearly does not describe a meat product.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.

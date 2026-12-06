@@ -1,0 +1,102 @@
+Here are the barcoded foods for the {milk_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"plain_dairy_non_fermented"
+"fermented_dairy"
+"dairy_fats"
+"plant_based_alternatives"
+"sweetened_or_functional_dairy"
+
+Use the following rules:
+
+Classify as **plain_dairy_non_fermented** if the item is animal-based milk or a simple milk drink that is not fermented and not primarily a dessert or functional product.
+This includes whole milk, skimmed milk, semi-skimmed milk, lactose-free milk, goat milk, sheep milk, raw milk, and plain milk drinks without added sugar or flavouring.
+Examples include fresh milk, drinking milk, and basic pasteurised or UHT milk.
+Typical category signals include: en:milk, en:cow-milk, en:goat-milk, en:sheep-milk, en:raw-milk.
+
+Classify as **fermented_dairy** if the item is a dairy product produced via fermentation.
+This includes buttermilk, kefir, whey drinks, sour milk products, fermented milk beverages, and acidified dairy drinks, whether plain or flavoured.
+Examples include kefir drink, buttermilk (including flavoured), molke drinks, and sour dairy beverages.
+Typical category signals include: en:fermented-milk, en:kefir, en:buttermilk, en:whey, en:sour-milk.
+
+Classify as **dairy_fats** if the item is a high-fat dairy product primarily used as cream or fat rather than as a beverage.
+This includes cream, heavy cream, double cream, thickened cream, half cream, crème fraîche, sour cream, coffee creamer, whipped cream, QimiQ, and dairy-based Cremefine products.
+This category applies regardless of lactose content or whether the cream is sweetened or neutral.
+Typical category signals include: en:cream, en:double-cream, en:heavy-cream, en:crème-fraîche, en:coffee-cream.
+
+Classify as **plant_based_alternatives** if the item is a non-dairy substitute for milk, cream, or cheese made from plant sources.
+This includes soy, oat, almond, rice, coconut, quinoa, hazelnut, cashew, or mixed plant drinks, as well as plant-based creams, vegan cheeses, and vegan fermented-style products.
+Examples include soy drink, oat milk, almond milk, coconut milk, plant-based cream, and vegan cheese alternatives.
+Typical category signals include: en:plant-based-milk, en:soy-drink, en:oat-drink, en:almond-drink, en:vegan.
+
+Classify as **sweetened_or_functional_dairy** if the item is a dairy-based product that is sweetened, flavoured, dessert-like, or formulated for performance or nutrition.
+This includes dairy desserts (custards, puddings, panna cotta, rice pudding), flavoured milks (chocolate, vanilla, malted), chocolate drinks, condensed milk (sweetened or unsweetened), energy milks, protein shakes, protein puddings, whey or casein supplements, recovery drinks, and fortified or functional dairy beverages.
+Examples include chocolate milk, Nesquik drinks, Ovomaltine products, protein shakes, energy milk, vanilla pudding, and condensed milk.
+Typical category signals include: en:dairy-desserts, en:flavoured-milk, en:protein-drink, en:protein-powder, en:condensed-milk, en:energy-drink.
+
+Important prioritization rules:
+
+* If the item is fermented, classify as fermented_dairy even if it is flavoured or sweetened.
+* If the item is a cream or high-fat dairy product, classify as dairy_fats even if it is lactose-free or lightly sweetened.
+* If the item is plant-based, always classify as plant_based_alternatives regardless of processing level.
+* If the item is a dessert, flavoured milk, protein product, energy milk, or condensed milk, classify as sweetened_or_functional_dairy even if it is clearly dairy-based.
+* Use plain_dairy_non_fermented only for simple, unsweetened, non-fermented milk products.
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly milk, dairy, or dairy-alternative products.
+Using the **product name only**, classify each item into one of the following categories:
+
+"plain_dairy_non_fermented"
+"fermented_dairy"
+"dairy_fats"
+"plant_based_alternatives"
+"sweetened_or_functional_dairy"
+
+Use the following rules when interpreting the product names:
+
+**plain_dairy_non_fermented:**
+If the name refers to animal-based milk that is plain and non-fermented.
+This includes cow milk, goat milk, sheep milk, whole milk, skimmed milk, semi-skimmed milk, lactose-free milk, raw milk, and simple drinking milk without flavouring or functional claims.
+Typical name signals include words like milk, Vollmilch, Milch, lait, latte, without descriptors such as chocolate, vanilla, protein, energy, or dessert.
+
+**fermented_dairy:**
+If the name refers to a dairy product produced through fermentation.
+This includes buttermilk, kefir, whey drinks, molke drinks, sour milk, acidified milk, and fermented dairy beverages, whether plain or flavoured.
+Typical name signals include buttermilk, kefir, molke, whey, sour, sauer, fermenté.
+
+**dairy_fats:**
+If the name refers to a high-fat dairy product primarily used as cream or fat rather than as a beverage.
+This includes cream, heavy cream, double cream, thickened cream, half cream, crème fraîche, sour cream, whipped cream, coffee cream, QimiQ, and dairy-based Cremefine products.
+Typical name signals include cream, rahm, vollrahm, schlagrahm, halbrahm, crème, crème fraîche.
+
+**plant_based_alternatives:**
+If the name refers to a non-dairy substitute made from plant sources.
+This includes soy, oat, almond, rice, coconut, quinoa, hazelnut, cashew, or mixed plant drinks, as well as plant-based creams, vegan cheeses, and vegan dairy-style products.
+Typical name signals include soy, soja, oat, hafer, almond, mandel, rice, reis, coconut, coco, quinoa, vegan, plant, végétal.
+
+**sweetened_or_functional_dairy:**
+If the name refers to a dairy-based product that is sweetened, flavoured, dessert-like, or formulated for performance or nutrition.
+This includes dairy desserts (custards, puddings, panna cotta, rice pudding), flavoured milks (chocolate, vanilla, caramel, strawberry), chocolate drinks, malted drinks, condensed milk, energy milk, protein shakes, protein puddings, whey or casein supplements, recovery drinks, and fortified dairy beverages.
+Typical name signals include chocolate, choco, vanilla, caramel, strawberry, pudding, dessert, protein, whey, casein, energy, recovery, condensed, nesquik, ovomaltine.
+
+Important prioritization rules:
+
+* If the name indicates fermentation, classify as fermented_dairy even if the product is sweetened or flavoured.
+* If the name indicates cream or a fat-rich dairy product, classify as dairy_fats even if it is lactose-free or lightly sweetened.
+* If the name clearly indicates a plant-based product, always classify as plant_based_alternatives.
+* If the name indicates a dessert, flavoured milk, protein product, energy drink, or condensed milk, classify as sweetened_or_functional_dairy even if it contains milk.
+* Use plain_dairy_non_fermented only for simple, unflavoured, non-fermented milk products.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.

@@ -1,0 +1,51 @@
+Here are the barcoded foods for the {grain_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into **one** of these categories:
+
+"whole_grain"
+"refined_grain"
+"processed_grain"
+"not_relevant"
+
+Use the following rules:
+
+Classify as **whole_grain** if the product contains intact or minimally processed grains with the bran retained. This includes whole or unrefined forms of rice, wheat, maize, and pseudo cereals such as quinoa, buckwheat, and amaranth. Examples include brown rice, black rice, red rice, wild rice, wholegrain basmati or jasmine rice, whole wheat, wholegrain bulgur, wheat bran, quinoa, amaranth, buckwheat, intact multigrain or mixed grain products where grains are clearly whole.
+
+Classify as **refined_grain** if the product is grain based but the bran and germ are removed or the grain is polished or refined, and the product remains a basic grain or grain ingredient rather than a snack or prepared dish. This includes white rice, basmati white, jasmine white, sushi rice, risotto rice, parboiled rice, refined wheat products such as couscous or semolina, refined bulgur, refined maize products such as cornmeal or polenta, and refined mixed grain products.
+
+Classify as **processed_grain** if the product is a grain based food that is highly processed, extruded, puffed, sweetened, flavored, or part of a prepared dish or dessert. This includes rice cakes and puffed cereal cakes, chocolate or yogurt coated grain snacks, grain flours and starches, corn starch, rice flour, prepared grain meals such as risottos or microwave grain dishes, and dairy based grain desserts such as rice pudding or milk rice.
+
+Classify as **not_relevant** if the item is clearly not a grain or grain derived food product.
+
+Return a CSV with columns: "barcode","category".
+Only output the CSV.
+
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly grain based foods.
+Using the **product name only**, classify each item into one of the following categories:
+
+"whole_grain"
+"refined_grain"
+"processed_grain"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**whole_grain:**
+If the name refers to intact or minimally processed grains with the bran retained. This includes terms such as whole, wholegrain, complet, vollkorn, intégral, brown, black, red, wild, venere, nerone, whole wheat, wheat bran, quinoa, amaranth, buckwheat, bulgur (if not specified as refined), or multigrain mixes that suggest intact grains.
+
+**refined_grain:**
+If the name refers to refined or polished grains where the bran and germ are removed, but the product remains a basic grain or grain ingredient. This includes white rice, basmati, jasmine, long grain rice, sushi rice, risotto rice, parboiled rice, couscous, semolina, durum wheat, polenta, cornmeal, maize flour, or similar refined grain terms, unless clearly marked as whole grain.
+
+**processed_grain:**
+If the name refers to a highly processed grain product, including puffed, extruded, sweetened, flavored, or prepared grain foods. This includes rice cakes, puffed rice, grain cakes with chocolate, honey or yogurt, rice pudding, milk rice, instant or express rice, microwave grain meals, risotto dishes, grain based desserts, flours, starches, or any grain product clearly intended as a snack, dessert, or ready meal.
+
+**not_relevant:**
+If the name is clearly not a grain or grain derived food product.
+
+Output a CSV with columns: "name","category".
+Enclose the product name in quotes.

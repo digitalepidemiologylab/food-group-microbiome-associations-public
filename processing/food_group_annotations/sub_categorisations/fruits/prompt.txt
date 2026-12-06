@@ -1,0 +1,185 @@
+Here are the barcoded foods for the `{fruit_items}` category.
+Each row contains multiple fields describing the product: `product_name`, `generic_name`, `barcode`, `food_groups`, and `categories`.
+
+Use all available information to classify each item into **one** of the following categories:
+
+```
+"fresh_whole_fruit"
+"dried_fruit"
+"canned_or_cooked_fruit"
+"fruit_puree_juice_smoothie"
+"processed_fruit_products"
+"olives_and_avocado"
+"not_relevant"
+```
+
+## Classification rules
+
+### fresh_whole_fruit
+
+If the item is a fresh or minimally processed whole fruit.
+Include raw fruits of any type such as apples, bananas, pears, citrus, grapes, berries, stone fruits, melons, kiwi, mango, pineapple, pomegranate, papaya, passion fruit, and similar fruits.
+Include frozen fruit without added sugar if it is clearly just fruit.
+Typical category signals include: en:fruits, en:fresh-fruits, en:berries, en:citrus-fruits.
+
+---
+
+### dried_fruit
+
+If the item is dried or dehydrated fruit.
+Include raisins, dates, dried apricots, dried figs, prunes or dried plums, dried cranberries, dried banana, coconut flakes, and mixed dried fruit products where dried fruit is the main component.
+Typical category signals include: en:dried-fruits, en:dried-berries, en:raisins.
+
+---
+
+### canned_or_cooked_fruit
+
+If the item is canned, jarred, stewed, or otherwise cooked fruit, where the fruit pieces are still present or the product is clearly described as cooked fruit.
+Include canned fruit (sweetened or unsweetened), fruit in syrup, fruit cocktail, stewed fruit, cooked berries, and similar products.
+Typical category signals include: en:canned-fruits, en:fruits-in-syrup, en:compotes, en:stewed-fruits.
+
+---
+
+### fruit_puree_juice_smoothie
+
+If the item is primarily fruit puree, applesauce, fruit compote in puree form, fruit pouch purees, fruit juice, smoothie, smoothie bowl, or fruit drink primarily made from fruit juice or fruit puree.
+Include direct juices and multivitamin juices when they are clearly fruit based.
+Typical category signals include: en:juices, en:fruit-juices, en:smoothies, en:fruit-purees, en:applesauces.
+
+---
+
+### processed_fruit_products
+
+If the item is a processed product where fruit is present but the food is not comparable to fruit due to processing or added ingredients.
+Include fruit bars, fruit gels, fruit gummies, fruit snacks, chocolate covered fruit products, candy fruit products, protein foods with fruit flavor, and desserts where fruit is not the primary whole ingredient.
+Typical category signals include: en:fruit-bars, en:fruit-snacks, en:confectionery, en:chocolate-candies.
+
+---
+
+### olives_and_avocado
+
+If the item is avocado or olives (green or black), including marinated olives and olive mixes, where olives or avocado are the primary ingredient.
+Typical category signals include: en:olives, en:green-olives, en:black-olives, en:avocados.
+
+---
+
+### not_relevant
+
+If the item is clearly not a fruit or fruit-based product.
+Include fruit flavored beverages with no meaningful fruit content, vinegars with fruit, teas, coffees, dairy products, meat or fish products, and unrelated grocery items.
+
+---
+
+## Important prioritization rules
+
+* If the item is avocado or olives, always classify as `olives_and_avocado`.
+* If the item is a fruit juice, smoothie, puree, applesauce, or fruit pouch, classify as `fruit_puree_juice_smoothie` even if it contains whole fruit.
+* If the item is dried, classify as `dried_fruit` even if it is a berry.
+* If the item is canned, jarred, stewed, or cooked, classify as `canned_or_cooked_fruit`.
+* If the item is a candy, bar, gel, dessert, or heavily processed snack, classify as `processed_fruit_products` even if fruit is mentioned.
+* Otherwise classify as `fresh_whole_fruit`.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"barcode","category"
+```
+
+Only output the CSV.
+
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly fruits or fruit-based products.
+Using the **product name only**, classify each item into one of the following categories:
+
+```
+"fresh_whole_fruit"
+"dried_fruit"
+"canned_or_cooked_fruit"
+"fruit_puree_juice_smoothie"
+"processed_fruit_products"
+"olives_and_avocado"
+"not_relevant"
+```
+
+Use the following rules when interpreting the product names.
+
+---
+
+### fresh_whole_fruit
+
+If the name refers to a fresh or minimally processed whole fruit.
+Include raw fruits of any type such as apple, banana, pear, citrus, grape, berries, stone fruits, melons, kiwi, mango, pineapple, pomegranate, papaya, passion fruit, and similar fruits.
+Include names like “fruit, raw” or “fruits (average)” when they clearly indicate plain fruit.
+
+---
+
+### dried_fruit
+
+If the name refers to dried or dehydrated fruit.
+Include name cues such as dried, getrocknet, séché, raisins, dates or datteln, prunes, dried plums, dried apricot, dried fig, goji berries when explicitly dried, coconut flakes, and mixed dried fruit products.
+
+---
+
+### canned_or_cooked_fruit
+
+If the name refers to canned, jarred, stewed, cooked fruit, or fruit in syrup.
+Include name cues such as canned, in syrup, sweetened, unsweetened canned, stewed, cooked, drained, compote when it clearly refers to cooked fruit pieces, fruit cocktail, and “half pears with syrup”.
+
+---
+
+### fruit_puree_juice_smoothie
+
+If the name refers to fruit puree, applesauce, fruit mus, fruit compote in puree form, fruit pouch puree, fruit juice, direct juice, smoothie, smoothie bowl, or a fruit drink clearly based on juice or puree.
+Include name cues such as applesauce, apfelmus, fruchtpüree, purée, compote pocket, juice, direktsaft, smoothie, smoothie bowl.
+
+---
+
+### processed_fruit_products
+
+If the name refers to a processed product where fruit is present but the item is not comparable to fruit due to processing or added ingredients.
+Include fruit bars, fruit gels, fruit gummies, fruit snacks, chocolate covered fruit products, fruit candies, protein products with fruit flavor, and desserts where fruit is not the primary whole ingredient.
+Include name cues such as bar, fruit bar, gel, gummies, candy, chocolade, coaties, dessert, protein, snack.
+
+---
+
+### olives_and_avocado
+
+If the name refers to avocado or olives as the primary item.
+Include green olives, black olives, kalamon olives, olive mixes, marinated olives, and avocado.
+
+---
+
+### not_relevant
+
+If the name is clearly not a fruit or fruit-based product.
+Include teas, coffees, vinegars with fruit, fruit flavored beverages where fruit is only flavor, dairy products, meat or fish products, sweets unrelated to fruit, supplements, and unrelated grocery items.
+
+---
+
+## Important prioritization rules
+
+* If the item is avocado or olives, always classify as `olives_and_avocado`.
+* If the item is a juice, smoothie, puree, applesauce, or fruit pouch, classify as `fruit_puree_juice_smoothie`.
+* If the item is dried, classify as `dried_fruit`.
+* If the item is canned, in syrup, stewed, or cooked, classify as `canned_or_cooked_fruit`.
+* If the item is a candy, bar, gel, dessert, or heavily processed snack, classify as `processed_fruit_products`.
+* Otherwise classify as `fresh_whole_fruit`.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"name","category"
+```
+
+Enclose the product name in quotes.

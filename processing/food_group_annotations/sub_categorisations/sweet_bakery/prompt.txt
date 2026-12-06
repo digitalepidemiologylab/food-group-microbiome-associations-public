@@ -1,0 +1,145 @@
+Here are the barcoded foods for the {sweet_bakery_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"yeast_leavened_pastries"
+"cakes_and_batter_based_desserts"
+"cream_and_custard_desserts"
+"fruit_based_pastries"
+"biscuits_and_dry_baked_goods"
+"fried_and_ultra_processed_sweets"
+"not_relevant"
+
+Use the following rules:
+
+Classify as yeast_leavened_pastries if the item is a yeast leavened sweet bakery product or laminated yeast dough product.
+Include croissants (all variants), brioche, butterzopf, panettone, pandoro, stollen, kings cake/galette des rois when clearly yeast dough, nut rolls made with yeast dough, raisin buns, and other sweet yeast pastries.
+Typical category signals include: en:croissants, en:brioche, en:sweet-breads, en:yeast, en:panettone, en:pandoro, en:stollen, en:butterzopf, de:Hefeteig, de:Hefegebäck, fr:levure, fr:brioche, fr:croissant.
+
+Classify as cakes_and_batter_based_desserts if the item is a baked cake, loaf cake, sponge cake, brownie, muffin, cupcake, madeleine, financier, bundt cake, marble cake, carrot cake, chocolate cake, lemon cake, banana cake, or similar batter based baked dessert.
+Include packaged cake slices and tray bakes when they are clearly cake based.
+Include soft waffles and Liège-style waffles when sold as fresh bakery items.
+Include plain pancakes, crêpes, and homemade-style pancake products sold as simple bakery items.
+Include nut tarts (Engadin tart, Bündner Nusstorte, pecan pie), chocolate tarts, and quark/cheese tarts that are not cheesecake style.
+Typical category signals include: en:cakes, en:loaf-cakes, en:sponge-cakes, en:brownies, en:muffins, en:cupcakes, en:madeleines, en:financiers, en:nut-tarts, en:chocolate-tarts, de:Kuchen, de:Rührkuchen, de:Nusstorte, de:Quarktorte, fr:gâteau, fr:cake.
+
+Classify as cream_and_custard_desserts if the item is primarily a cream, custard, mousse, cheesecake, tiramisu, crème brûlée, flan, diplomat, cream slice, or eclair/profiterole type dessert where the defining feature is a cream or custard filling.
+Include chilled desserts and frozen desserts that are cake or biscuit combined with cream or custard (for example tiramisu cups, cream slices).
+Typical category signals include: en:tiramisu, en:cheesecakes, en:creme-brulee, en:flans, en:mousse, en:custard, en:cream-desserts, en:eclairs, en:profiteroles, fr:crème, fr:flan, fr:mousse, de:Creme, de:Pudding, de:Käsekuchen.
+
+Classify as fruit_based_pastries if the item is a fruit pie, fruit tart, fruit cake slice, fruit strudel, Wähe, turnover, crumble, or similar pastry where fruit is the main defining feature.
+Include apple pie, cherry pie, berry tarts, rhubarb pies, plum cakes, apricot rolls when they are clearly fruit filled pastries, and fruit based sweet shortcrust or puff pastry products.
+Typical category signals include: en:fruit-tarts, en:fruit-pies, en:apple-pies, en:cherry-pies, en:rhubarb-pies, en:plum-tarts, en:turnovers, en:strudels, en:crumbles, de:Wähe, de:Obstkuchen, de:Apfelkuchen, fr:tarte-aux-fruits, fr:chausson-aux-pommes.
+
+Classify as biscuits_and_dry_baked_goods if the item is a dry baked good such as biscuits, cookies, shortbread, petit beurre, filled sandwich biscuits, wafers, crisp breads positioned as sweet, meringues, amaretti, and similar shelf stable small baked goods.
+Include chocolate coated biscuits and wafer sticks if they remain primarily a biscuit or wafer product.
+Include crisp waffles, waffle cookies, stroopwafels, and Bretzeli.
+Include gingerbread, Lebkuchen, Leckerli, Biberli, Magenbrot, and similar spiced honey cakes as they are typically shelf stable dry goods.
+Typical category signals include: en:biscuits, en:cookies, en:shortbreads, en:wafers, en:sandwich-biscuits, en:meringues, en:amaretti, en:gingerbread, en:lebkuchen, en:stroopwafels, de:Guetzli, de:Keks, de:Lebkuchen, de:Leckerli, de:Biberli, de:Magenbrot, de:Waffeln, fr:biscuits, fr:gaufrettes, fr:pain-d-epices.
+
+Classify as fried_and_ultra_processed_sweets if the item is a fried sweet pastry (doughnut, churros, Berliner, Krapfen, fasnachtschüechli, fritters, tulumba, beignets) OR an ultra processed sweet bakery style snack.
+Ultra processed signals include: protein bars, dessert bars, raw brownie bars, good for you snack bars, energy bars, heavily processed packaged sweet snacks with multiple additives, emulsifiers, protein enrichment, or positioned as functional snacks.
+Include packaged filled crêpes and pancakes with chocolate, Nutella, or cream fillings when positioned as industrial snack products rather than simple bakery.
+Typical category signals include: en:doughnuts, en:churros, en:fritters, en:beignets, en:protein-bars, en:snack-bars, en:dessert-bars, en:energy-bars, de:Krapfen, de:Berliner, de:Fasnachtschüechli, fr:beignets, fr:barres.
+
+Classify as not_relevant if the item is clearly not a sweet bakery product.
+This includes savory bakery, breads without a sweet profile, dairy items not positioned as desserts, beverages, supplements, spreads (for example Nutella jars), and unrelated grocery items.
+Include raw doughs and baking mixes (cake mix, cookie dough, puff pastry sheets) unless sold as ready-to-eat products.
+Include ingredients (flour, sugar, yeast) that are not finished sweet bakery products.
+If the item is primarily ice cream (ice cream cake, ice cream dessert cups, frozen dessert bars, ice cream sandwiches), classify as not_relevant unless the bakery component is clearly the primary feature.
+
+Important prioritization rules:
+
+* If the item is clearly a bar, protein snack, energy bar, functional dessert bar, or similar industrial snack, classify as fried_and_ultra_processed_sweets even if it resembles cake or brownie.
+* If the item is explicitly fried (beignet, doughnut, churros, Berliner, Krapfen, fasnachtschüechli, fritter), classify as fried_and_ultra_processed_sweets.
+* If the item is primarily ice cream or a frozen dairy dessert, classify as not_relevant.
+* If the defining feature is a cream, custard, mousse, or cheesecake filling, classify as cream_and_custard_desserts even if there is cake or biscuit present.
+* If fruit is the defining feature (tarte aux fruits, Wähe, apple pie, berry tart, fruit turnover, crumble, strudel), classify as fruit_based_pastries even if it contains cream or cake, unless it is clearly primarily a cream dessert.
+* If it is a dry shelf stable biscuit, cookie, wafer, gingerbread, Lebkuchen, or meringue, classify as biscuits_and_dry_baked_goods even if chocolate coated.
+* Otherwise, if it is yeast based (croissant, brioche, panettone, stollen, sweet yeast buns), classify as yeast_leavened_pastries.
+* Otherwise, if it is a baked cake, batter dessert, nut tart, or soft waffle/pancake, classify as cakes_and_batter_based_desserts.
+* Use not_relevant only when it is clearly not a sweet bakery product.
+* If the product is ambiguous but clearly sweet bakery, default to cakes_and_batter_based_desserts unless strong biscuit, yeast, fruit, or cream signals exist.
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+
+
+
+=========================================================================================================================================================
+
+
+I have these food names that are possibly sweet bakery products.
+Using the **product name only**, classify each item into one of the following categories:
+
+"yeast_leavened_pastries"
+"cakes_and_batter_based_desserts"
+"cream_and_custard_desserts"
+"fruit_based_pastries"
+"biscuits_and_dry_baked_goods"
+"fried_and_ultra_processed_sweets"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**yeast_leavened_pastries:**
+If the name refers to a sweet bakery product made with yeast or laminated yeast dough.
+This includes croissants (butter, wholegrain, nut filled, chocolate filled, apricot filled), brioche, butter braid, butterzopf, panettone, pandoro, stollen, kings cake, galette des rois when yeast based, nut rolls with yeast dough, raisin buns, sweet rolls, Hefeschnecke, and similar yeast pastries.
+
+**cakes_and_batter_based_desserts:**
+If the name refers to a baked cake or batter based dessert.
+This includes sponge cake, marble cake, bundt cake, chocolate cake, lemon cake, banana cake, carrot cake, chestnut cake, brownies, muffins, cupcakes, madeleines, financiers, loaf cakes, tray bakes, and cake slices.
+This includes soft waffles and Liège-style waffles when sold as fresh bakery items.
+This includes plain pancakes, crêpes, and homemade-style pancake products.
+This includes nut tarts (Engadin tart, Bündner Nusstorte, Grison nut cake, pecan pie), chocolate tarts, chocolate tartlets, and quark/cheese tarts that are not cheesecake style.
+This includes tortes such as Sachertorte, Linzer torte, and similar layered or filled cakes.
+
+**cream_and_custard_desserts:**
+If the name refers to a dessert whose defining feature is cream, custard, mousse, cheesecake, or similar.
+This includes tiramisu, cheesecake, crème brûlée, flan, mousse cake, cream slices, cremeschnitte, millefeuille, éclairs, profiteroles, diplomat cakes, custard desserts, cream filled cones, whipped cream desserts, Black Forest cake, and Kirsch torte when cream is the defining feature.
+
+**fruit_based_pastries:**
+If the name refers to a pastry or baked dessert where fruit is the primary defining component.
+This includes fruit pies, fruit tarts, fruit tortes, Wähen, strudels, crumbles, turnovers, apple pie, apple crumble, cherry pie, berry tarts, strawberry tart, raspberry tart, rhubarb pies, plum cakes, apricot rolls, Birnenweggen, fruit rolls, and similar fruit focused pastries.
+
+**biscuits_and_dry_baked_goods:**
+If the name refers to a dry, shelf stable baked good.
+This includes biscuits, cookies, shortbread, petit beurre, wafers, sandwich biscuits, meringues, amaretti, florentines, nut biscuits, macaroons, ladyfingers, and chocolate coated biscuits or wafers where the base is a biscuit.
+This includes crisp waffles, waffle cookies, stroopwafels, caramel waffles, and Bretzeli.
+This includes gingerbread, Lebkuchen, Leckerli, Biberli, Magenbrot, honey cakes, spiced biscuits, cinnamon stars, and similar spiced or honey based shelf stable baked goods.
+This includes Brunsli, aniseed biscuits, and traditional Swiss Christmas biscuits.
+
+**fried_and_ultra_processed_sweets:**
+If the name refers to a fried sweet pastry or an industrial ultra processed sweet bakery style snack.
+Fried pastries include doughnuts, donuts, Berliner, Krapfen, churros, fasnachtschüechli, fritters, tulumba, beignets, and fried pastries.
+Ultra processed snacks include protein bars, energy bars, dessert bars, raw brownie bars, functional snack bars, good for you bars, protein bites, and heavily processed packaged sweet snacks.
+This includes packaged filled crêpes and pancakes with chocolate, Nutella, or cream fillings when positioned as industrial snack products.
+
+**not_relevant:**
+If the name is clearly not a sweet bakery product.
+This includes savory bakery items, plain bread, ingredients (flour, sugar, yeast, icing sugar, glazing sugar), spreads, beverages, dairy products not positioned as desserts, supplements, and unrelated grocery items.
+This includes raw doughs and baking mixes (cake dough, cookie dough, puff pastry sheets, cake mix) unless clearly a ready to eat product.
+This includes items that are primarily ice cream (ice cream cake, ice cream dessert, frozen dessert bars, ice cream sandwiches) unless the bakery component is clearly the primary feature.
+
+Important prioritization rules:
+
+* If the name clearly indicates a bar, protein snack, energy bar, functional dessert, or ultra processed sweet snack, classify as fried_and_ultra_processed_sweets even if it resembles cake or brownie.
+* If the name explicitly indicates a fried pastry (doughnut, donut, Berliner, Krapfen, beignet, churros, fritter, fasnachtschüechli), classify as fried_and_ultra_processed_sweets.
+* If the name indicates primarily ice cream or a frozen dairy dessert, classify as not_relevant.
+* If the defining feature in the name is cream, custard, mousse, or cheesecake, classify as cream_and_custard_desserts even if cake or biscuit is mentioned.
+* If fruit is clearly the defining feature (apple pie, berry tart, fruit Wähe, strudel, crumble, fruit turnover), classify as fruit_based_pastries even if cream or cake is present, unless cream is clearly the primary feature.
+* If the name clearly refers to biscuits, cookies, wafers, meringues, gingerbread, Lebkuchen, or similar dry baked goods, classify as biscuits_and_dry_baked_goods even if chocolate coated.
+* Otherwise, if the name refers to yeast based sweet pastries (croissant, brioche, panettone, stollen), classify as yeast_leavened_pastries.
+* Otherwise, if it refers to a baked cake, batter dessert, nut tart, or soft waffle/pancake, classify as cakes_and_batter_based_desserts.
+* Use not_relevant only when the name clearly does not describe a sweet bakery product.
+* If the product type is ambiguous but clearly sweet bakery, default to cakes_and_batter_based_desserts unless strong yeast, fruit, cream, biscuit, or fried signals exist.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.

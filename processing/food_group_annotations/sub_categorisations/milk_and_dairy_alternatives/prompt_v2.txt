@@ -1,0 +1,152 @@
+Here are barcoded foods related to milk and milk-like products.
+Each row contains multiple fields describing the product:
+product_name, generic_name, barcode, food_groups, and categories.
+
+Task:
+Using ALL available information, classify each item into exactly ONE of the following categories:
+
+"plain_milk"
+"fermented_milk"
+"cream_and_culinary_dairy"
+"milk_dessert"
+"flavored_milk_drink"
+"protein_milk_or_supplement"
+"plant_based_milk_alternatives"
+"not_relevant"
+
+Category definitions and rules:
+
+1) protein_milk_or_supplement  
+Classify here if the product is marketed for protein, sports nutrition, or functional supplementation.  
+Includes protein shakes, whey or casein powders, protein puddings, high-protein drinks.  
+Triggers include categories or names with: protein, whey, casein, isolate, concentrate, BCAA, muscle, recovery, sport food, high protein.
+
+2) milk_dessert  
+Sweet dairy desserts intended to be eaten with a spoon.  
+Includes custard, pudding, crème dessert, flan, panna cotta, rice pudding, semolina pudding.  
+Triggers include: pudding, custard, crème dessert, flan, panna cotta, rice milk dessert, grieß, dessert.
+
+3) flavored_milk_drink  
+Milk-based drinks with added flavoring or sugar but not primarily marketed as protein supplements.  
+Includes chocolate milk, malt drinks, flavored milk beverages.  
+Triggers include: chocolate milk, choco drink, nesquik, ovomaltine, flavored milk, cacao drink.
+
+4) fermented_milk  
+Fermented dairy drinks.  
+Includes buttermilk, kefir, acidified milk, whey drinks.  
+Triggers include: buttermilk, kefir, molke, whey drink, sour milk, säure, ferment.
+
+5) cream_and_culinary_dairy  
+Creams and dairy products mainly intended for cooking or whipping.  
+Includes cream, double cream, whipping cream, cooking cream, crème fraîche, sour cream, coffee creamer, QimiQ, Cremefine.  
+Triggers include: cream, rahm, crème, crème fraîche, demi-crème, vollrahm, halbrahm, cooking cream, whipping cream.
+
+6) plain_milk  
+Liquid dairy milk without added flavoring or fermentation.  
+Includes whole, skimmed, semi-skimmed milk, lactose-free milk, goat milk, sheep milk, raw milk, milk powder.  
+Triggers include: milk without flavor indicators and without protein or dessert cues.
+
+7) plant_based_milk_alternatives  
+Non-dairy milk-like products.  
+Includes soy drink, oat milk, almond drink, rice drink, coconut milk, cashew-based alternatives.  
+Triggers include: soy, soya, oat, almond, rice drink, coconut milk, cashew, plant-based, vegan milk.
+
+8) not_relevant  
+Items that are clearly not milk or milk-like foods.  
+Includes chocolate bars, cheese blocks, spreads, non-drink supplements, powders not intended as milk beverages, and unknown items.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 protein_milk_or_supplement  
+2 milk_dessert  
+3 flavored_milk_drink  
+4 fermented_milk  
+5 cream_and_culinary_dairy  
+6 plant_based_milk_alternatives  
+7 plain_milk  
+8 not_relevant  
+
+Output format:
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+One row per input item.
+
+
+
+
+=========================================================================================================================================================
+
+I have FOOD NAMES related to milk and milk-like products.
+
+Task:
+Using the PRODUCT NAME ONLY, classify each item into exactly ONE of the following categories:
+
+"plain_milk"
+"fermented_milk"
+"cream_and_culinary_dairy"
+"milk_dessert"
+"flavored_milk_drink"
+"protein_milk_or_supplement"
+"plant_based_milk_alternatives"
+"not_relevant"
+
+Category definitions and rules:
+
+1) protein_milk_or_supplement  
+If the name indicates protein enrichment or sports nutrition.  
+Includes protein shakes, whey or casein powders, protein puddings, recovery drinks.  
+Triggers include: protein, whey, casein, isolate, concentrate, BCAA, muscle, recovery, sport, high protein, slim shake.
+
+2) milk_dessert  
+If the name refers to a spoonable sweet dairy dessert.  
+Includes pudding, custard, crème dessert, flan, panna cotta, rice pudding, semolina pudding.  
+Triggers include: pudding, custard, crème dessert, flan, panna cotta, dessert, grieß, rice milk (when dessert-like).
+
+3) flavored_milk_drink  
+If the name indicates a milk-based drink with added flavor or sugar, but not primarily a protein supplement.  
+Includes chocolate milk, malt drinks, flavored milk beverages.  
+Triggers include: chocolate milk, choco drink, cacao, nesquik, ovomaltine, caramel milk, vanilla milk.
+
+4) fermented_milk  
+If the name indicates fermented dairy drinks.  
+Includes buttermilk, kefir, sour milk, whey drinks.  
+Triggers include: buttermilk, kefir, molke, whey drink, sour milk, acid, säure, ferment.
+
+5) cream_and_culinary_dairy  
+If the name refers to cream or dairy products mainly used for cooking or whipping.  
+Includes cream, double cream, whipping cream, cooking cream, crème fraîche, sour cream, coffee creamer, QimiQ, Cremefine.  
+Triggers include: cream, rahm, crème, crème fraîche, demi-crème, vollrahm, halbrahm, cooking cream, whipping cream.
+
+6) plant_based_milk_alternatives  
+If the name refers to non-dairy milk alternatives.  
+Includes soy, oat, almond, rice, coconut, cashew based drinks or creams.  
+Triggers include: soy, soya, oat, almond, rice drink, coconut milk, cashew, plant-based, vegan.
+
+7) plain_milk  
+If the name refers to dairy milk and none of the above rules apply.  
+Includes whole milk, skimmed milk, semi-skimmed milk, lactose-free milk, goat milk, sheep milk, raw milk, milk powder.
+
+8) not_relevant  
+If the name clearly refers to a non-milk product.  
+Includes chocolate bars, cheese blocks, non-drink supplements, unrelated foods, or unknown items.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 protein_milk_or_supplement  
+2 milk_dessert  
+3 flavored_milk_drink  
+4 fermented_milk  
+5 cream_and_culinary_dairy  
+6 plant_based_milk_alternatives  
+7 plain_milk  
+8 not_relevant  
+
+Output format:
+Return a CSV with columns:
+"name","category"
+
+Enclose each product name in double quotes.
+Only output the CSV.
+One row per input item.

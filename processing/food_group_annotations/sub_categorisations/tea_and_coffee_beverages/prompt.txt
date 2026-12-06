@@ -1,0 +1,236 @@
+Here are the barcoded foods for the `{tea_coffee_beverage_items}` category.
+Each row contains multiple fields describing the product: `product_name`, `generic_name`, `barcode`, `food_groups`, and `categories`.
+
+Use all available information to classify each item into **one** of these categories:
+
+```
+"plain_coffee"
+"milk_based_coffee"
+"tea_caffeinated"
+"tea_herbal_non_caffeinated"
+"tea_mate_and_similar"
+"fermented_tea_beverages"
+"sweetened_or_flavored_ready_to_drink"
+"cocoa_and_chocolate_drinks"
+"functional_or_supplement_drinks"
+"not_relevant"
+```
+
+## Classification rules
+
+### plain_coffee
+
+If the item is primarily coffee without milk as the defining feature.
+Include coffee beans, ground coffee, instant or soluble coffee, coffee capsules or pods, brewed coffee, espresso, ristretto, decaffeinated coffee, and coffee substitutes such as chicory coffee or cereal coffee when they are positioned as coffee alternatives.
+Typical category signals include: en:coffees, en:instant-coffees, en:ground-coffees, en:coffee-capsules, en:coffee-substitutes, en:chicory-coffees.
+
+---
+
+### milk_based_coffee
+
+If the item is a coffee drink where milk or a milk alternative is a defining component.
+Include cappuccino, latte, latte macchiato, flat white, white coffee, coffee with milk, coffee with cream, ready-to-drink milk coffees, and similar products, including plant-based versions.
+Typical category signals include: en:coffee-drinks, en:milk-coffee-drinks, en:latte, en:cappuccinos.
+
+---
+
+### tea_caffeinated
+
+If the item is a tea product containing tea leaves as the defining ingredient and typically containing caffeine.
+Include black tea, green tea, white tea, oolong tea, jasmine tea, and matcha. Include tea bags or loose leaf intended to be brewed, as well as unsweetened ready-to-drink teas that clearly specify these tea types without being herbal infusions.
+Typical category signals include: en:teas, en:black-teas, en:green-teas, en:oolong-teas, en:matcha.
+
+---
+
+### tea_herbal_non_caffeinated
+
+If the item is an herbal infusion or fruit tea where tea leaves are not the defining ingredient.
+Include chamomile, peppermint, fennel, sage, thyme, lemon balm, rooibos, hibiscus, rose hip, verbena, mixed herbal infusions, and fruit teas. Include products intended to be brewed.
+Typical category signals include: en:herbal-teas, en:infusions, en:rooibos, en:fruit-teas.
+
+---
+
+### tea_mate_and_similar
+
+If the item is based on yerba mate or related stimulant leaves such as guayusa, or clearly marketed as mate.
+Include brewed mate, ready-to-drink mate, and mate blends.
+Typical cues include: mate, maté, yerba, guayusa, tereré.
+
+---
+
+### fermented_tea_beverages
+
+If the item is a fermented tea beverage explicitly labeled as kombucha or fermented tea.
+Include kombucha of any flavor or sugar level.
+Typical category signals include: en:kombuchas, en:fermented-drinks combined with en:tea-based-beverages.
+
+---
+
+### sweetened_or_flavored_ready_to_drink
+
+If the item is a ready-to-drink tea or coffee beverage where sweetening or flavoring is a defining feature.
+Include iced teas (peach, lemon, mint), bottled flavored teas, sweetened green teas with honey, sweetened coffee drinks, and similar RTD beverages. Include products labeled light or zero if they are clearly RTD beverages primarily defined by flavoring, unless they are clearly plain tea types without sweetening emphasis.
+Typical signals include: en:iced-teas, en:tea-based-beverages, en:sweetened-beverages, en:soft-drinks, and product name cues such as iced tea, eistee, thé froid, peach, lemon, honey, flavored.
+
+---
+
+### cocoa_and_chocolate_drinks
+
+If the item is primarily a cocoa or chocolate drink product.
+Include hot chocolate, cocoa beverage powders, chocolate drink mixes, and branded chocolate powders intended for milk or water.
+Typical category signals include: en:cocoa-and-its-products, en:chocolate-powders, en:hot-chocolate-mixes.
+
+---
+
+### functional_or_supplement_drinks
+
+If the item is primarily positioned as functional, detox, wellness, protein, meal replacement, supplement, or fortified beverage rather than a standard tea or coffee.
+Include detox teas and functional infusions with claims, matcha shots with added functional ingredients, protein shakes with coffee flavor, electrolyte powdered drinks with tea flavor, and similar products.
+Typical cues include: detox, d-tox, balance, slim, fit, protein, beauty, functional, vitamin, supplement, microdrink, electrolyte, shot.
+
+---
+
+### not_relevant
+
+If the item is clearly not tea, coffee, mate, kombucha, cocoa drink, or a closely related beverage.
+Include unrelated foods, alcohol, candies, snacks, and non-beverage products.
+
+---
+
+## Important prioritization rules
+
+* If the item is explicitly kombucha or fermented tea, classify as `fermented_tea_beverages`.
+* If the item is cocoa or chocolate drink powder or hot chocolate, classify as `cocoa_and_chocolate_drinks`.
+* If the item is primarily functional or supplement oriented, classify as `functional_or_supplement_drinks` even if it contains tea or coffee.
+* If the item is mate or guayusa based, classify as `tea_mate_and_similar`.
+* If the item is clearly coffee with milk as a defining feature, classify as `milk_based_coffee`; otherwise classify coffee as `plain_coffee`.
+* For teas: if it is herbal or fruit infusion, classify as `tea_herbal_non_caffeinated`; otherwise classify as `tea_caffeinated`.
+* If it is RTD and sweetened or strongly flavored, classify as `sweetened_or_flavored_ready_to_drink`.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"barcode","category"
+```
+
+Only output the CSV.
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly tea, coffee, or related beverages.
+Using the **product name only**, classify each item into one of the following categories:
+
+```
+"plain_coffee"
+"milk_based_coffee"
+"tea_caffeinated"
+"tea_herbal_non_caffeinated"
+"tea_mate_and_similar"
+"fermented_tea_beverages"
+"sweetened_or_flavored_ready_to_drink"
+"cocoa_and_chocolate_drinks"
+"functional_or_supplement_drinks"
+"not_relevant"
+```
+
+Use the following rules when interpreting the product names.
+
+---
+
+### plain_coffee
+
+If the name refers to coffee where milk is not the defining feature.
+Include coffee beans, ground coffee, instant or soluble coffee, espresso, lungo, ristretto, filter coffee, brewed coffee, decaffeinated coffee, and coffee substitutes positioned as coffee alternatives such as chicory coffee or cereal coffee.
+Typical name cues include coffee, espresso, ristretto, lungo, moka, instant coffee, soluble coffee, chicory coffee, cereal coffee.
+
+---
+
+### milk_based_coffee
+
+If the name refers to a coffee beverage where milk or a milk alternative is a defining component.
+Include cappuccino, latte, latte macchiato, flat white, white coffee, coffee with milk or cream, ready-to-drink milk coffees, iced latte, flavored milk coffee drinks, and plant-based equivalents.
+Typical name cues include cappuccino, latte, macchiato, café latte, milk coffee, caffè latte.
+
+---
+
+### tea_caffeinated
+
+If the name refers to tea made from tea leaves and typically containing caffeine.
+Include black tea, green tea, white tea, oolong tea, jasmine tea, sencha, matcha, darjeeling, earl grey, and similar teas intended to be brewed, as well as clearly unsweetened ready-to-drink teas explicitly named as these tea types.
+Typical name cues include black tea, green tea, white tea, oolong, matcha, jasmine, sencha, darjeeling, earl grey.
+
+---
+
+### tea_herbal_non_caffeinated
+
+If the name refers to an herbal infusion or fruit tea where tea leaves are not the defining ingredient.
+Include chamomile, peppermint, fennel, sage, thyme, lemon balm, rooibos, hibiscus, rose hip, verbena, linden, dandelion, mixed herbal or fruit infusions, and functional herbal blends such as sleep, calm, digestion, detox, or immune teas.
+Typical name cues include herbal tea, infusion, tisane, rooibos, camomile, peppermint, fennel, fruit tea.
+
+---
+
+### tea_mate_and_similar
+
+If the name refers to mate or similar stimulant leaf beverages.
+Include yerba mate, maté, guayusa, tereré, and mate based blends or drinks, whether brewed or ready to drink.
+Typical name cues include mate, maté, yerba, guayusa, tereré.
+
+---
+
+### fermented_tea_beverages
+
+If the name explicitly refers to kombucha or fermented tea.
+Include kombucha with fruit, herbs, ginger, spices, or plain kombucha.
+Typical name cues include kombucha, fermented tea.
+
+---
+
+### sweetened_or_flavored_ready_to_drink
+
+If the name refers to a ready-to-drink tea or coffee beverage where sweetening or flavoring is a defining feature.
+Include iced tea, ice tea, eistee, thé froid, peach tea, lemon tea, bottled flavored teas, sweetened green or black teas, sweetened iced coffee, flavored RTD coffee drinks, and similar products.
+Include products labeled light or zero if they are clearly RTD beverages primarily defined by flavoring rather than plain tea or coffee.
+Typical name cues include iced tea, ice tea, eistee, thé froid, peach, lemon, honey, flavored, RTD.
+
+---
+
+### cocoa_and_chocolate_drinks
+
+If the name refers to a cocoa or chocolate based beverage.
+Include hot chocolate, cocoa drinks, chocolate drink powders, and instant chocolate beverages.
+Typical name cues include hot chocolate, cocoa, cacao, chocolate drink, chocolate powder.
+
+---
+
+### functional_or_supplement_drinks
+
+If the name refers to a beverage primarily positioned as functional, wellness, detox, supplement, protein, or fortified.
+Include detox teas, functional infusions, matcha or tea shots with added functional ingredients, protein shakes with coffee or tea flavor, electrolyte drinks with tea flavor, and similar products.
+Typical name cues include detox, d-tox, balance, slim, fit, protein, beauty, functional, vitamin, supplement, microdrink, shot.
+
+---
+
+### not_relevant
+
+If the name is clearly not a tea, coffee, mate, kombucha, cocoa drink, or closely related beverage.
+Include unrelated foods, alcohol, snacks, desserts, supplements without beverage context, and non-beverage products.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"name","category"
+```
+
+Enclose the product name in quotes.
+
+
+

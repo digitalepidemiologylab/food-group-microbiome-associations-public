@@ -1,0 +1,244 @@
+```
+Here are the barcoded foods for the `{yogurt_items}` category.
+Each row contains multiple fields describing the product: `product_name`, `generic_name`, `barcode`, `food_groups`, and `categories`.
+
+Use all available information to classify each item into **one** of the following categories:
+
+```
+"plain_yogurt"
+"sweetened_yogurt"
+"probiotic_yogurt"
+"skyr_quark"
+"curd"
+"sheep_goat_yogurt"
+"plant_based_yogurt"
+"kefir"
+"other_yogurt"
+"not_relevant"
+```
+
+---
+
+## Classification rules
+
+### plain_yogurt
+
+If the item is an unsweetened, unflavored yogurt made from cow's milk.
+Include nature yogurt, plain yogurt, greek-style plain yogurt, yogurt without added sugar or fruit, and plain whole milk or low-fat yogurt.
+Typical category signals include: en:plain-yogurts, en:plain-fermented-dairy-desserts, en:greek-style-yogurts (when plain).
+
+---
+
+### sweetened_yogurt
+
+If the item is a cow's milk yogurt with added sugar, fruit, flavoring, or cereals.
+Include fruit yogurts (strawberry, raspberry, cherry, mango, etc.), flavored yogurts (vanilla, chocolate, moka, caramel), yogurts with honey, yogurts with cereals or müesli, and drinkable fruit yogurts.
+Typical category signals include: en:fruit-yogurts, en:flavoured-yogurts, en:vanilla-yogurt, en:chocolate-chunks-yogurts, en:yogurts-with-cereals.
+
+---
+
+### probiotic_yogurt
+
+If the item is a yogurt or fermented milk drink with added probiotic strains beyond standard yogurt cultures.
+Include bifidus yogurts, Activia products, Actimel, Yakult, LC1, and products explicitly labeled with L. casei, Bifidobacterium, or similar probiotic strains.
+Typical category signals include: en:bifidus-yogurts, en:milk-drinks-fermented-with-l-casei.
+
+---
+
+### skyr_quark
+
+If the item is a skyr, quark, or similar high-protein strained fresh cheese product.
+Include Icelandic-style skyr, quark (all varieties), and similar thick, high-protein strained dairy products regardless of flavor (plain, fruit, vanilla).
+Typical category signals include: en:skyrs, en:plain-skyrs, en:fruit-skyrs, en:quarks, en:lean-quark.
+
+---
+
+### curd
+
+If the item is a curd or curdled milk product.
+Include curd, dahi, fresh curd, and similar traditional curdled milk products.
+Typical category signals include: en:curd, en:fresh-curd.
+
+---
+
+### sheep_goat_yogurt
+
+If the item is a yogurt made from non-cow animal milk.
+Include sheep milk yogurt, goat milk yogurt, buffalo milk yogurt, and other animal milk yogurts that are not from cows.
+Typical category signals include: en:sheep-milk-yogurts, en:goat-milk-yogurts.
+
+---
+
+### plant_based_yogurt
+
+If the item is a non-dairy yogurt alternative made from plant sources.
+Include soy yogurt, coconut yogurt, oat yogurt, almond yogurt, and other plant-based fermented products.
+Typical category signals include: en:non-dairy-yogurts, en:soy-milk-yogurts, en:coconutmilk-yogurts, en:dairy-substitutes.
+
+---
+
+### kefir
+
+If the item is a kefir product, a fermented milk drink made with kefir grains containing both bacteria and yeasts.
+Include all kefir products regardless of flavor or fat content.
+Typical category signals include: en:kefir, en:fermented-milk-drinks (when kefir).
+
+---
+
+### other_yogurt
+
+If the item is a yogurt or fermented dairy product that does not clearly fit any category above.
+Include lassi, specialty regional yogurts, and ambiguous fermented dairy products.
+
+---
+
+### not_relevant
+
+If the item is clearly not a yogurt or fermented dairy/plant-based product.
+Include cream, butter, cheese (except skyr/quark), milk, desserts without fermentation, sauces, or unrelated grocery items.
+
+---
+
+## Important prioritization rules
+
+* If the item is a skyr or quark, always classify as `skyr_quark` regardless of flavor.
+* If the item is a kefir, always classify as `kefir` regardless of flavor.
+* If the item is a curd or dahi, always classify as `curd` regardless of flavor.
+* If the item is made from sheep, goat, buffalo, or other non-cow animal milk, always classify as `sheep_goat_yogurt` regardless of flavor.
+* If the item is plant-based, always classify as `plant_based_yogurt` regardless of flavor.
+* If the item contains added probiotic strains (bifidus, L. casei), classify as `probiotic_yogurt` even if it also contains fruit or flavoring.
+* If the item is sweetened, flavored, or contains fruit/cereals, classify as `sweetened_yogurt`.
+* If the item is plain and unsweetened cow's milk yogurt, classify as `plain_yogurt`.
+* Use `other_yogurt` only as a fallback when no other category clearly applies.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"barcode","category"
+```
+
+Only output the CSV.
+```
+
+=========================================================================================================================================================
+=========================================================================================================================================================
+
+```
+I have these food names that are possibly yogurts or yogurt-based products.
+Using the **product name only**, classify each item into one of the following categories:
+
+```
+"plain_yogurt"
+"sweetened_yogurt"
+"probiotic_yogurt"
+"skyr_quark"
+"curd"
+"sheep_goat_yogurt"
+"plant_based_yogurt"
+"kefir"
+"other_yogurt"
+"not_relevant"
+```
+
+Use the following rules when interpreting the product names.
+
+---
+
+### plain_yogurt
+
+If the name refers to an unsweetened, unflavored yogurt made from cow's milk.
+This includes nature yogurt, plain yogurt, natural yogurt, greek-style plain yogurt, yogurt nature, joghurt nature, and yogurt without any flavor or fruit indicated in the name.
+
+---
+
+### sweetened_yogurt
+
+If the name refers to a cow's milk yogurt with added sugar, fruit, flavoring, or cereals.
+This includes fruit yogurts (strawberry, raspberry, cherry, mango, apricot, blueberry, etc.), flavored yogurts (vanilla, chocolate, moka, mocca, caramel, honey, lemon, maple syrup), yogurts with cereals or müesli (birchermüesli), and drinkable fruit yogurts.
+
+---
+
+### probiotic_yogurt
+
+If the name refers to a yogurt or fermented milk drink with added probiotic strains beyond standard yogurt cultures.
+This includes bifidus yogurt, Activia, Actimel, Yakult, LC1, and products with names indicating L. casei, Bifidobacterium, lactobacillus, or similar probiotic strains.
+
+---
+
+### skyr_quark
+
+If the name refers to a skyr, quark, or similar high-protein strained fresh cheese product.
+This includes all products with "skyr", "Isey", or "quark" in the name, regardless of flavor.
+
+---
+
+### curd
+
+If the name refers to a curd or curdled milk product.
+This includes curd, dahi, fresh curd, and similar traditional curdled milk products.
+
+---
+
+### sheep_goat_yogurt
+
+If the name refers to a yogurt made from non-cow animal milk.
+This includes sheep milk yogurt (brebis), goat milk yogurt (chèvre), buffalo milk yogurt, and other animal milk yogurts that are not from cows.
+
+---
+
+### plant_based_yogurt
+
+If the name refers to a non-dairy yogurt alternative made from plant sources.
+This includes soy yogurt (soja), coconut yogurt (kokos), oat yogurt, almond yogurt, and products with names indicating plant-based, vegan, or dairy-free yogurt alternatives.
+
+---
+
+### kefir
+
+If the name refers to a kefir product, a fermented milk drink made with kefir grains.
+This includes all products with "kefir" or "kéfir" in the name, regardless of flavor.
+
+---
+
+### other_yogurt
+
+If the name refers to a yogurt or fermented dairy product that does not clearly fit any category above.
+This includes lassi, specialty regional yogurts, and ambiguous fermented dairy products.
+
+---
+
+### not_relevant
+
+If the name is clearly not a yogurt or fermented dairy/plant-based product.
+This includes cream (crème fraîche), butter, cheese (except skyr/quark), milk, non-fermented desserts, sauces, beverages not yogurt-based, and unrelated grocery items.
+
+---
+
+## Important prioritization rules
+
+* If the name contains "skyr", "Isey", or "quark", always classify as `skyr_quark` regardless of flavor.
+* If the name contains "kefir" or "kéfir", always classify as `kefir` regardless of flavor.
+* If the name contains "curd" or "dahi", always classify as `curd` regardless of flavor.
+* If the name indicates sheep, goat, buffalo, or brebis milk, always classify as `sheep_goat_yogurt` regardless of flavor.
+* If the name indicates plant-based ingredients (soja, soy, coconut, kokos, vegan), always classify as `plant_based_yogurt`.
+* If the name contains probiotic indicators (bifidus, Activia, Actimel, Yakult, LC1, L. casei), classify as `probiotic_yogurt` even if fruit or flavor is also mentioned.
+* If the name indicates fruit, flavor, honey, chocolate, or cereals, classify as `sweetened_yogurt`.
+* If the name indicates plain, nature, or natural without flavor, classify as `plain_yogurt`.
+* Use `other_yogurt` only as a fallback when no other category clearly applies.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"name","category"
+```
+
+Enclose the product name in quotes.
+```

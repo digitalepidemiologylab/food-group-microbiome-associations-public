@@ -1,0 +1,29 @@
+food_variable,food_label,top_decile_mean_intake_g_per_day,bottom_decile_mean_intake_g_per_day,difference_g_per_day,median_portion_g,estimated_weekly_portions_top_decile,higher_in_top_decile,shown_in_figure_2b,ols_refit_coef,enet_coef,enet_selected_pct_outer_folds
+fresh_whole_fruit_fg_eaten,Fresh Whole Fruit,145.209,54.5097,90.6994,80,12.71,True,True,0.000380778,0.0204832,100
+leafy_vegetables_fg_eaten,Leafy Vegetables,46.3979,24.1761,22.2218,40,8.12,True,True,0.000435197,0.00704036,83
+white_refined_breads_fg_eaten,White Refined Breads,40.7912,69.2098,-28.4186,70,4.08,False,True,-0.00127056,-0.0265373,100
+olives_and_avocado_fg_eaten,Olives And Avocado,17.3666,3.70864,13.658,40,3.04,True,True,0.00141674,0.013667,100
+other_vegetables_fg_eaten,Other Vegetables,39.7167,20.7175,18.9993,100,2.78,True,True,0.00105034,0.0143148,100
+fresh_cheese_fg_eaten,Fresh Cheese,11.4624,5.9024,5.56004,30,2.67,True,True,0.00171722,0.00524358,61
+plant_based_milk_alternatives_fg_eaten,Plant Based Milk Alternatives,16.8165,7.17699,9.63952,50,2.35,True,True,0.000422388,8.9036e-05,24
+dried_fruit_fg_eaten,Dried Fruit,6.05089,0.973528,5.07736,20,2.12,True,True,0.00460404,0.00873912,80
+fish_fg_eaten,Fish,26.4599,9.37075,17.0892,90,2.06,True,True,0.00213853,0.0134784,91
+soups_and_broths_fg_eaten,Soups And Broths,55.8647,25.1979,30.6668,200,1.96,True,True,0.000613646,0.0069006,64
+tomato_based_fg_eaten,Tomato Based,13.886,9.16066,4.72536,60,1.62,True,True,0.00247748,0.00143551,33
+refined_grain_fg_eaten,Refined Grain,25.0154,41.2784,-16.263,120,1.46,False,True,-0.00115167,-0.00438951,46
+plain_yogurt_fg_eaten,Plain Yogurt,19.4359,2.74701,16.6889,120,1.13,True,True,0.000822626,0.00320512,45
+wine_others_fg_eaten,Wine Others,13.8449,3.50318,10.3417,100,0.97,True,True,0.00195964,0.00801154,73
+whole_grain_fg_eaten,Whole Grain,13.0974,3.70952,9.38785,100,0.92,True,True,0.000811856,0.000754739,33
+fruit_based_pastries_fg_eaten,Fruit Based Pastries,15.1017,6.29447,8.80724,120,0.88,True,True,0.00157032,0.00263754,36
+plain_pasta_fg_eaten,Plain Pasta,18.2566,53.0165,-34.7599,150,0.85,False,True,-0.00119608,-0.0141613,95
+pure_juice_fg_eaten,Pure Juice,11.909,43.5137,-31.6048,100,0.83,False,True,-0.00107477,-0.01626,96
+protein_milk_or_supplement_fg_eaten,Protein Milk Or Supplement,2.96964,0.181816,2.78783,30,0.69,True,True,0.010344,0.0239206,100
+processed_vegetable_dishes_fg_eaten,Processed Vegetable Dishes,12.802,26.0565,-13.2544,150,0.6,False,True,-0.00106153,-0.00627691,70
+curd_fg_eaten,Curd,3.48517,0.883212,2.60196,80,0.3,True,True,0.00114304,0.00161723,39
+noodles_instant_or_asian_fg_eaten,Noodles Instant Or Asian,2.94447,0.629941,2.31453,120,0.17,True,True,0.00290858,0.00438654,53
+other_related_beverages_fg_eaten,Other Related Beverages,0.988142,1.45373,-0.465584,42.5,0.16,False,True,-0.00192966,-0.00432464,59
+non_alcoholic_alternatives_fg_eaten,Non Alcoholic Alternatives,3.09751,0.73867,2.35884,330,0.07,True,False,0.000905176,0.00054124,33
+flavored_milk_drink_fg_eaten,Flavored Milk Drink,1.32403,4.42061,-3.09658,200,0.05,False,False,-0.00139182,-0.00283292,46
+meat_and_fish_spreads_fg_eaten,Meat And Fish Spreads,0.300594,1.59267,-1.29208,40,0.05,False,False,-0.0137505,-0.00681283,64
+shots_functional_fg_eaten,Shots Functional,0,0,0,60,0,False,False,0.0197063,0.00183807,35
+kombucha_fg_eaten,Kombucha,0,4.02628,-4.02628,200,0,False,False,-0.00195015,-0.0112194,82

@@ -1,0 +1,157 @@
+Here are barcoded foods related to chocolates, candies, and sweets.
+Each row contains multiple fields describing the product:
+product_name, generic_name, barcode, food_groups, and categories.
+
+Task:
+Using ALL available information, classify each item into exactly ONE of the following subclasses:
+
+"dark_chocolate"
+"other_chocolate"
+"filled_chocolate_praline"
+"cocoa_powder_or_drink"
+"candy_gummy"
+"candy_hard_or_lozenge"
+"chewing_gum"
+"not_relevant"
+
+Category definitions and rules:
+
+1. chewing_gum
+   Classify here if the product is chewing gum or dental gum.
+   Includes sugar-free gums and “dental” gums.
+   Triggers: product_name, generic_name, or categories contain gum, chewing gum, dental gum, or clear gum brands/terms such as Orbit, Wrigley’s, V6, Stimorol (only if clearly gum).
+
+2. cocoa_powder_or_drink
+   Classify here if the product is cocoa/cacao powder or a drinking chocolate mix.
+   Includes cocoa powder, cacao powder, instant cocoa, drinking chocolate, chocolate drink powder.
+   Triggers: product_name, generic_name, or categories contain cocoa powder, cacao powder, kakao-pulver, cacao en poudre, poudre de cacao, drinking chocolate, instant cocoa, Caotina, Suchard express (when clearly a drink mix/powder), or “chocolate drink” type categories.
+
+3. filled_chocolate_praline
+   Classify here if the product is filled chocolate, pralines, truffles, or liqueur-filled chocolate.
+   Includes pralines, truffles, gianduja, cream-filled chocolates, liqueur/cherry brandy filled chocolates, assortments of pralines, and well-known praline/truffle brands when indicated.
+   Triggers: product_name, generic_name, or categories contain filled, fourré/fourrée, filling, praline(s), truffle(s), truffe(s), gianduja, lindor, rocher, mon chéri/mon cheri, mozartkugel, noxana, kirsch, marc de champagne, liqueur, “cream filling”, “nougat filling”.
+
+4. dark_chocolate
+   Classify here if the product is explicitly dark chocolate or high-cocoa chocolate.
+   Includes dark, bitter, noir, edelbitter, extra-fin dark bars.
+   Triggers: product_name, generic_name, or categories contain dark, noir, bitter, edelbitter, “black chocolate”, “extra noir”, or an explicit cocoa percentage of 60% or higher (eg 60%, 70%, 75%, 85%, 95%), or “grand cru/single origin” wording plus dark cues.
+
+5. other_chocolate
+   Classify here if the product is chocolate but does not meet criteria for chewing_gum, cocoa_powder_or_drink, filled_chocolate_praline, or dark_chocolate.
+   Includes milk chocolate, white chocolate, plain “chocolate”, chocolate bars and mainstream confectionery bars, chocolate-coated items, chocolate chips/leaves, seasonal chocolate figures/eggs, and chocolate with nuts or fruits when not clearly pralines/filled.
+   Triggers: product_name, generic_name, or categories contain chocolate/chocolat/schokolade; milk/lait/vollmilch; white/blanche/weiss; “bar”; “branche”; or common chocolate bar brands (KitKat, Twix, Mars, Snickers, Bounty, Kinder, Lion, Daim, Toblerone, etc) when the item is clearly chocolate-based.
+
+6. candy_gummy
+   Classify here if the product is gummy candy, jelly candy, marshmallow, or sour gummy candy.
+   Includes gummy bears, fruit jellies, jelly babies, sour strips, rings, marshmallows.
+   Triggers: product_name, generic_name, or categories contain gummy/gummi, jelly, fruit jellies, bears/bären, sour strips, rings, marshmallow, or typical gummy brands like Haribo when categories indicate gummy/jelly sweets.
+
+7. candy_hard_or_lozenge
+   Classify here if the product is hard candy, lozenges, mints, caramel candies, or herbal throat sweets.
+   Includes peppermint candies, menthol lozenges, herbal candies, throat lozenges, caramel/fudge candies when they are candies (not chocolate bars).
+   Triggers: product_name, generic_name, or categories contain candy/bonbons, lozenges, drops (when candy), mint, menthol, eucalyptus, ricola, fisherman's friend, caramel candy, fudge, dragees/dragées.
+
+8. not_relevant
+   Classify here if the item is not a chocolate/candy/sweet product, or is clearly another food category (eg beverages, supplements, powders not cocoa, savory snacks), or cannot reasonably be classified as a sweet based on available fields.
+   Triggers: product_name, generic_name, or categories indicate beer/alcohol, dietary supplement, protein powder (not a bar), non-sweet foods, or “unknown” with no sweet cues.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 chewing_gum
+2 cocoa_powder_or_drink
+3 filled_chocolate_praline
+4 dark_chocolate
+5 other_chocolate
+6 candy_gummy
+7 candy_hard_or_lozenge
+8 not_relevant
+
+Output format:
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+One row per input item.
+
+
+------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
+
+Here are food product names related to chocolates, candies, and sweets.
+
+Task:
+Using the PRODUCT NAME ONLY, classify each item into exactly ONE of the following subclasses:
+
+"dark_chocolate"
+"other_chocolate"
+"filled_chocolate_praline"
+"cocoa_powder_or_drink"
+"candy_gummy"
+"candy_hard_or_lozenge"
+"chewing_gum"
+"not_relevant"
+
+Important constraints:
+
+* Use only the product name string.
+* Do not use ingredients, nutrition tables, or external knowledge.
+* Assign exactly one subclass per item.
+* Follow the precedence rules strictly.
+
+Category definitions and rules:
+
+1. chewing_gum
+   Classify here if the name indicates chewing gum or dental gum.
+   Includes sugar-free gums and dental gums.
+   Triggers include: gum, chewing gum, dental gum, orbit, wrigley, v6, stimorol (only when clearly gum).
+
+2. cocoa_powder_or_drink
+   Classify here if the name indicates cocoa/cacao powder or a drinking chocolate product.
+   Includes cocoa powder, cacao powder, drinking chocolate, instant cocoa mixes.
+   Triggers include: cocoa powder, cacao powder, kakao, cacao, drinking chocolate, chocolate drink, caotina, suchard express.
+
+3. filled_chocolate_praline
+   Classify here if the name indicates filled chocolate, pralines, truffles, or liqueur-filled chocolate.
+   Includes pralines, truffles, cream-filled chocolate, gianduja, liqueur-filled chocolates.
+   Triggers include: filled, praline, truffle, truffes, gianduja, lindor, rocher, mon cheri, mozartkugel, noxana, liqueur, kirsch, marc de champagne.
+
+4. dark_chocolate
+   Classify here if the name indicates dark or bitter chocolate.
+   Includes dark, noir, bitter, edelbitter, high cocoa chocolate.
+   Triggers include: dark, noir, bitter, edelbitter, cacao percentage of 60% or higher, grand cru.
+
+5. other_chocolate
+   Classify here if the name indicates chocolate but does not meet criteria for classes 1–4.
+   Includes milk chocolate, white chocolate, unspecified chocolate, chocolate bars, chocolate-coated products, seasonal chocolate figures.
+   Triggers include: chocolate, chocolat, schokolade, milk, lait, vollmilch, white, blanche, weiss, bar, branche, kitkat, mars, snickers, twix, kinder, bounty, toblerone.
+
+6. candy_gummy
+   Classify here if the name indicates gummy, jelly, marshmallow, or sour candy.
+   Triggers include: gummy, gummi, jelly, fruit jellies, bears, sour, marshmallow, rings.
+
+7. candy_hard_or_lozenge
+   Classify here if the name indicates hard candy, lozenges, mints, or herbal candies.
+   Triggers include: candy, bonbons, lozenge, drops, mint, menthol, eucalyptus, ricola, fisherman's friend, caramel, fudge.
+
+8. not_relevant
+   Classify here if the name does not indicate a chocolate or candy product.
+   Includes beverages, supplements, powders not cocoa, savory foods, or unknown items.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 chewing_gum
+2 cocoa_powder_or_drink
+3 filled_chocolate_praline
+4 dark_chocolate
+5 other_chocolate
+6 candy_gummy
+7 candy_hard_or_lozenge
+8 not_relevant
+
+Output format:
+Return a CSV with columns:
+"name","category"
+
+Enclose each product name in double quotes.
+Only output the CSV.
+One row per input item.

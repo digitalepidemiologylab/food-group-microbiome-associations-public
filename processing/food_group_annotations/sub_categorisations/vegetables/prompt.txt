@@ -1,0 +1,264 @@
+Here are the barcoded foods for the `{vegetable_items}` category.
+Each row contains multiple fields describing the product: `product_name`, `generic_name`, `barcode`, `food_groups`, and `categories`.
+
+Use all available information to classify each item into **one** of the following categories:
+
+```
+"herbs"
+"leafy_vegetables"
+"cruciferous_vegetables"
+"root_tuber_vegetables"
+"fruiting_vegetables"
+"allium_vegetables"
+"mushrooms_and_fungi"
+"fermented_pickled_vegetables"
+"processed_vegetable_dishes"
+"algae_seaweed"
+"other_vegetables"
+"not_relevant"
+```
+
+---
+
+## Classification rules
+
+### herbs
+
+If the item is a culinary herb primarily used for seasoning, regardless of whether it is fresh, dried, or chopped.
+Include basil, parsley, coriander or cilantro, chervil, tarragon, thyme, rosemary, sage, oregano, dill, chives, mint, peppermint, bay leaf, lemongrass, and similar herbs.
+If an item is a culinary herb, always classify it as `herbs`, even though it is botanically a leafy plant.
+
+---
+
+### leafy_vegetables
+
+If the item is a leafy green vegetable with leaves as the primary edible part and it is not a culinary herb.
+Include spinach (raw or cooked), lettuce, mixed salads without sauce, rocket or rucola, lamb’s lettuce, mesclun, chicory (witloof, endive, red chicory), Swiss chard, cress, wild garlic when eaten as a vegetable, nettle, shoots and sprouts used as salad greens, and leafy salad mixes.
+Typical category signals include: en:leafy-vegetables, en:salads, en:lettuces.
+
+---
+
+### cruciferous_vegetables
+
+If the item belongs to the Brassica family.
+Include broccoli, cauliflower, romanesco, Brussels sprouts, white cabbage, red cabbage, savoy cabbage, Chinese cabbage, kohlrabi, and cabbage vegetable mixes.
+Typical category signals include: en:cruciferous-vegetables, en:brassicas, en:cabbages.
+
+---
+
+### root_tuber_vegetables
+
+If the item is an underground vegetable, including roots and tubers.
+Include potato, sweet potato, cassava, Jerusalem artichoke, carrot, beetroot, parsnip, turnip, radish (red or white), salsify, black salsify, celeriac, and similar roots.
+Include potatoes in all forms unless they are part of a prepared dish.
+Typical category signals include: en:root-vegetables, en:tubers, en:potatoes.
+
+---
+
+### fruiting_vegetables
+
+If the item is a botanical fruit used as a vegetable.
+Include tomato (raw, stewed, sun-dried), zucchini, eggplant, bell pepper, chili pepper, cucumber (not pickled), pumpkin, squash, okra, snow peas, green beans, peas, mange-tout, and sweet corn (cob, canned, steamed).
+Typical category signals include: en:fruiting-vegetables, en:legumes, en:beans, en:peas, en:corn.
+
+---
+
+### allium_vegetables
+
+If the item belongs to the Allium genus and is not pickled or part of a prepared dish.
+Include onion, shallot, pearl onion, garlic, leek, spring onion, scallion, and onion shoots.
+Typical category signals include: en:alliums, en:onions, en:leeks, en:garlic.
+
+---
+
+### mushrooms_and_fungi
+
+If the item is an edible fungus.
+Include cultivated mushrooms, oyster mushrooms, chanterelles, morels, porcini or cep, Jew’s ear, mixed mushrooms, and mushroom-only products that are not composite dishes.
+Typical category signals include: en:mushrooms, en:fungi.
+
+---
+
+### fermented_pickled_vegetables
+
+If the item is preserved through fermentation or pickling in brine or vinegar.
+Include sauerkraut, kimchi, fermented vegetables (explicitly labeled), pickled cucumbers, gherkins, cornichons, pickled pearl onions, pickled jalapeños, mixed pickles, and vegetables described as in vinegar, in brine, salzlake, or saumure.
+Typical category signals include: en:fermented-vegetables, en:pickled-vegetables, en:sauerkraut, en:kimchi.
+
+---
+
+### processed_vegetable_dishes
+
+If the item is a prepared or composite dish where vegetables are combined with other ingredients or heavily processed.
+Include vegetable or potato gratins, flans, breaded or fried vegetables, vegetable balls or sticks, ready meals, branded vegetable dishes, salads with sauce, soups, juices, smoothies, rösti products, wedges, mashed potatoes with dairy, creamed spinach, and mixed dishes such as papet vaudois.
+Typical category signals include: en:prepared-meals, en:vegetable-dishes, en:fried-foods, en:breaded-products.
+
+---
+
+### algae_seaweed
+
+If the item is an edible algae or seaweed product.
+Include nori, wakame, kombu, seaweed salads, spirulina products, and algae-based foods.
+Typical category signals include: en:seaweeds, en:algae.
+
+---
+
+### other_vegetables
+
+If the item is a vegetable or vegetable-based product that does not clearly fit any category above.
+Include palm hearts, bamboo shoots, cardoon, salicornia, rhubarb, rare vegetables, and ambiguous vegetable mixes.
+
+---
+
+### not_relevant
+
+If the item is clearly not a vegetable or vegetable-based product.
+Include beverages, juices dominated by fruit, herbal teas, sauces, dressings, desserts, sweets, chocolate, meat-based dishes, dairy-based dishes, supplements, or unrelated grocery items.
+
+---
+
+## Important prioritization rules
+
+* If the item is a culinary herb, always classify as `herbs`.
+* If the item is fermented or pickled, classify as `fermented_pickled_vegetables` regardless of vegetable type.
+* If the item is a prepared dish, ready meal, soup, juice, smoothie, breaded or fried product, classify as `processed_vegetable_dishes` even if vegetables are the main ingredient.
+* If the item is a mushroom or fungus, always classify as `mushrooms_and_fungi`.
+* If the item is algae or seaweed, always classify as `algae_seaweed`.
+* Otherwise, prioritize botanical structure in this order: leafy, cruciferous, root/tuber, fruiting, allium.
+* Use `other_vegetables` only as a fallback when no other category clearly applies.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"barcode","category"
+```
+
+Only output the CSV.
+
+
+
+=========================================================================================================================================================
+
+
+I have these food names that are possibly vegetables or vegetable based products.
+Using the **product name only**, classify each item into one of the following categories:
+
+```
+"herbs"
+"leafy_vegetables"
+"cruciferous_vegetables"
+"root_tuber_vegetables"
+"fruiting_vegetables"
+"allium_vegetables"
+"mushrooms_and_fungi"
+"fermented_pickled_vegetables"
+"processed_vegetable_dishes"
+"algae_seaweed"
+"other_vegetables"
+"not_relevant"
+```
+
+Use the following rules when interpreting the product names.
+
+---
+
+### herbs
+
+If the name refers to culinary herbs primarily used for seasoning, regardless of whether they are fresh or dried.
+This includes basil, parsley, coriander (cilantro), chervil, tarragon, thyme, rosemary, sage, oregano, dill, chives, mint, peppermint, bay leaf, lemongrass, and similar herbs.
+
+If an item is a culinary herb, always classify it as `herbs`, even though it is botanically a leafy plant.
+
+---
+
+### leafy_vegetables
+
+If the name refers to leafy green vegetables where leaves are the main edible part and the item is not a culinary herb.
+This includes spinach, Swiss chard, lettuce, salad, mesclun, rocket or rucola, lamb’s lettuce, cress, chicory (witloof, endive, red chicory, cicorino rosso), wild garlic when used as greens, nettle, shoots or sprouts used as salad greens, and mixed leafy salads without sauce.
+
+---
+
+### cruciferous_vegetables
+
+If the name refers to vegetables from the Brassica family.
+This includes cabbage (white, red, savoy, Chinese), Brussels sprouts, broccoli, cauliflower, romanesco, and kohlrabi.
+
+---
+
+### root_tuber_vegetables
+
+If the name refers to an underground vegetable, including roots and tubers.
+This includes carrot, beetroot, parsnip, turnip, radish (red or white), salsify, black salsify, celeriac or celery root, Jerusalem artichoke, sweet potato, cassava, and potatoes in all forms (steamed, mashed, baked, flakes, rösti, wedges), unless clearly part of a prepared dish.
+
+---
+
+### fruiting_vegetables
+
+If the name refers to a botanical fruit used as a vegetable.
+This includes tomato, zucchini, eggplant, bell pepper, chili pepper, cucumber (not pickled), pumpkin, squash, okra, green beans, peas, snow peas, mange-tout, and sweet corn.
+
+---
+
+### allium_vegetables
+
+If the name refers to vegetables from the Allium genus.
+This includes onion, shallot, pearl onion, garlic, leek, spring onion, scallion, and onion shoots.
+
+---
+
+### mushrooms_and_fungi
+
+If the name refers to an edible fungus.
+This includes mushroom, champignon, oyster mushroom, chanterelle, morel, porcini or cep, Jew’s ear, and mixed mushrooms.
+
+---
+
+### fermented_pickled_vegetables
+
+If the name explicitly refers to fermented or pickled vegetables preserved in brine or vinegar.
+This includes sauerkraut, kimchi, fermented vegetables, pickled cucumber, gherkins, cornichons, pickled onions, jalapeños in brine or vinegar, mixed pickles, and vegetables described as fermented, pickled, in vinegar, in brine, salzlake, or saumure.
+
+---
+
+### processed_vegetable_dishes
+
+If the name refers to a prepared or composite dish where vegetables are combined with other ingredients or heavily processed.
+This includes gratins, flans, vegetable balls or sticks, rösti products, potato specialties, ready meals, soups, juices, smoothies, creamed vegetables, salads with dressings, bowls, and branded prepared vegetable dishes.
+
+---
+
+### algae_seaweed
+
+If the name refers to edible algae or seaweed.
+This includes nori, wakame, kombu, seaweed salads, spirulina, algae extracts, and algae based food products.
+
+---
+
+### other_vegetables
+
+If the name refers to a vegetable that does not clearly fit any category above but is still a vegetable or vegetable-based product.
+This includes fennel, celery stalk, asparagus (green or white), bamboo shoots, cardoon, artichoke, rhubarb, palm hearts, salicornia, generic names such as “vegetables n.s.” or “mixed vegetables” when not clearly processed, and ambiguous vegetable mixes.
+
+---
+
+### not_relevant
+
+If the name is clearly not a vegetable or vegetable based product.
+This includes beverages, juices dominated by fruit, teas, sauces, dressings, desserts, sweets, chocolate, dairy products, meat or fish products, supplements, and unrelated grocery items.
+
+---
+
+### Output format
+
+Return a CSV with columns:
+
+```
+"name","category"
+```
+
+Enclose the product name in quotes.
+

@@ -1,0 +1,125 @@
+food,food_label,amount_variable,amount_coef,amount_selected,amount_selected_pct_outer_folds,amount_coef_mean_outer_folds,frequency_variable,frequency_coef,frequency_selected,frequency_selected_pct_outer_folds,frequency_coef_mean_outer_folds
+fresh_whole_fruit,Fresh Whole Fruit,fresh_whole_fruit_fg_eaten,0.0204832,True,100,0.0182407,fresh_whole_fruit_days_fraction,0.0133601,True,95,0.0122145
+nuts_and_seeds,Nuts And Seeds,nuts_and_seeds_fg_eaten,0,False,30,0.000772325,nuts_and_seeds_days_fraction,0.0322716,True,100,0.0353859
+olives_and_avocado,Olives And Avocado,olives_and_avocado_fg_eaten,0.013667,True,100,0.0112837,olives_and_avocado_days_fraction,0.00778407,True,84,0.00684031
+other_vegetables,Other Vegetables,other_vegetables_fg_eaten,0.0143148,True,100,0.0111748,other_vegetables_days_fraction,0,False,19,0.000442129
+protein_milk_or_supplement,Protein Milk Or Supplement,protein_milk_or_supplement_fg_eaten,0.0239206,True,100,0.0206301,protein_milk_or_supplement_days_fraction,0,False,10,0.000437858
+white_refined_breads,White Refined Breads,white_refined_breads_fg_eaten,-0.0265373,True,100,-0.0248721,white_refined_breads_days_fraction,-0.00346419,True,56,-0.00288092
+pure_juice,Pure Juice,pure_juice_fg_eaten,-0.01626,True,96,-0.0123064,pure_juice_days_fraction,-0,False,11,-0.000279204
+plain_pasta,Plain Pasta,plain_pasta_fg_eaten,-0.0141613,True,95,-0.0121487,plain_pasta_days_fraction,-0.00242646,True,46,-0.00262758
+fish,Fish,fish_fg_eaten,0.0134784,True,91,0.00981119,fish_days_fraction,0.00896946,True,87,0.00880356
+leafy_vegetables,Leafy Vegetables,leafy_vegetables_fg_eaten,0.00704036,True,83,0.00487299,leafy_vegetables_days_fraction,0.00604076,True,75,0.00403979
+kombucha,Kombucha,kombucha_fg_eaten,-0.0112194,True,82,-0.00792982,kombucha_days_fraction,-0,False,2,-6.42427e-05
+dried_fruit,Dried Fruit,dried_fruit_fg_eaten,0.00873912,True,80,0.00590323,dried_fruit_days_fraction,0,False,2,1.68443e-05
+fruiting_vegetables,Fruiting Vegetables,fruiting_vegetables_fg_eaten,0,False,11,0.000258106,fruiting_vegetables_days_fraction,0.00653879,True,78,0.00565095
+wine_others,Wine Others,wine_others_fg_eaten,0.00801154,True,73,0.00462458,wine_others_days_fraction,0,False,7,0.000298876
+vinegar_condiments,Vinegar Condiments,vinegar_condiments_fg_eaten,0,False,10,0.000385791,vinegar_condiments_days_fraction,0.00568297,True,71,0.00525019
+processed_vegetable_dishes,Processed Vegetable Dishes,processed_vegetable_dishes_fg_eaten,-0.00627691,True,70,-0.00422393,processed_vegetable_dishes_days_fraction,-0,False,7,-0.000365349
+meat_and_fish_spreads,Meat And Fish Spreads,meat_and_fish_spreads_fg_eaten,-0.00681283,True,64,-0.00450478,meat_and_fish_spreads_days_fraction,-0,False,0,0
+soups_and_broths,Soups And Broths,soups_and_broths_fg_eaten,0.0069006,True,64,0.00437786,soups_and_broths_days_fraction,0,False,11,0.000567668
+fresh_cheese,Fresh Cheese,fresh_cheese_fg_eaten,0.00524358,True,61,0.00295954,fresh_cheese_days_fraction,0,False,14,0.000444637
+other_related_beverages,Other Related Beverages,other_related_beverages_fg_eaten,-0.00432464,True,59,-0.00307804,other_related_beverages_days_fraction,-0,False,2,-8.07394e-05
+flavored_milk_drink,Flavored Milk Drink,flavored_milk_drink_fg_eaten,-0.00283292,True,46,-0.00185449,flavored_milk_drink_days_fraction,-0.00317565,True,58,-0.00399234
+noodles_instant_or_asian,Noodles Instant Or Asian,noodles_instant_or_asian_fg_eaten,0.00438654,True,53,0.00254306,noodles_instant_or_asian_days_fraction,0,False,16,0.000512273
+refined_grain,Refined Grain,refined_grain_fg_eaten,-0.00438951,True,46,-0.00259985,refined_grain_days_fraction,-0,False,0,0
+plain_yogurt,Plain Yogurt,plain_yogurt_fg_eaten,0.00320512,True,45,0.0022475,plain_yogurt_days_fraction,0,False,40,0.00155292
+fruit_based_pastries,Fruit Based Pastries,fruit_based_pastries_fg_eaten,0.00263754,True,36,0.0016013,fruit_based_pastries_days_fraction,0.000800368,True,41,0.00225501
+curd,Curd,curd_fg_eaten,0.00161723,True,39,0.0012044,curd_days_fraction,0,False,7,8.76749e-05
+shots_functional,Shots Functional,shots_functional_fg_eaten,0.00183807,True,35,0.00122179,shots_functional_days_fraction,0,False,1,4.66028e-05
+non_alcoholic_alternatives,Non Alcoholic Alternatives,non_alcoholic_alternatives_fg_eaten,0.00054124,True,33,0.000797356,non_alcoholic_alternatives_days_fraction,0,False,8,0.000170454
+tomato_based,Tomato Based,tomato_based_fg_eaten,0.00143551,True,33,0.0013141,tomato_based_days_fraction,0,False,4,0.000108135
+whole_grain,Whole Grain,whole_grain_fg_eaten,0.000754739,True,33,0.00111679,whole_grain_days_fraction,0.000469275,True,31,0.00109603
+wholegrain_or_altgrain_pasta,Wholegrain Or Altgrain Pasta,wholegrain_or_altgrain_pasta_fg_eaten,0,False,7,0.000234431,wholegrain_or_altgrain_pasta_days_fraction,0,False,32,0.00180484
+salad_dressings,Salad Dressings,salad_dressings_fg_eaten,0,False,5,8.4619e-05,salad_dressings_days_fraction,0,False,26,0.0010366
+plant_based_milk_alternatives,Plant Based Milk Alternatives,plant_based_milk_alternatives_fg_eaten,8.9036e-05,True,24,0.000762647,plant_based_milk_alternatives_days_fraction,0,False,14,0.000544843
+fat_emulsion_sauces,Fat Emulsion Sauces,fat_emulsion_sauces_fg_eaten,-0,False,0,0,fat_emulsion_sauces_days_fraction,-0,False,23,-0.000765974
+ready_to_eat_meals,Ready To Eat Meals,ready_to_eat_meals_fg_eaten,-0,False,22,-0.000708889,ready_to_eat_meals_days_fraction,-0,False,1,-1.41063e-05
+root_tuber_vegetables,Root Tuber Vegetables,root_tuber_vegetables_fg_eaten,0,False,0,0,root_tuber_vegetables_days_fraction,0,False,22,0.000514606
+beer_ale,Beer Ale,beer_ale_fg_eaten,-0,False,21,-0.00057876,beer_ale_days_fraction,-0,False,20,-0.00072243
+muesli_granola,Muesli Granola,muesli_granola_fg_eaten,-0,False,20,-0.000598554,muesli_granola_days_fraction,-0,False,0,0
+processed_grain,Processed Grain,processed_grain_fg_eaten,-0,False,18,-0.000639849,processed_grain_days_fraction,-0,False,0,0
+sweet_spreads,Sweet Spreads,sweet_spreads_fg_eaten,0,False,17,0.000779173,sweet_spreads_days_fraction,0,False,0,0
+allium_vegetables,Allium Vegetables,allium_vegetables_fg_eaten,-0,False,10,-0.000269933,allium_vegetables_days_fraction,-0,False,14,-0.000836306
+mixed_dish_cheese_containing,Mixed Dish Cheese Containing,mixed_dish_cheese_containing_fg_eaten,-0,False,14,-0.000666044,mixed_dish_cheese_containing_days_fraction,-0,False,8,-0.000205141
+plain_milk,Plain Milk,plain_milk_fg_eaten,-0,False,14,-0.000326246,plain_milk_days_fraction,-0,False,0,0
+energy_drinks,Energy Drinks,energy_drinks_fg_eaten,0,False,3,0.000203772,energy_drinks_days_fraction,0,False,13,0.000493682
+legume_high_protein_pasta,Legume High Protein Pasta,legume_high_protein_pasta_fg_eaten,-0,False,12,-0.00113951,legume_high_protein_pasta_days_fraction,-0,False,1,-2.86299e-06
+mixed_dishes_and_sandwiches,Mixed Dishes And Sandwiches,mixed_dishes_and_sandwiches_fg_eaten,-0,False,12,-0.000359557,mixed_dishes_and_sandwiches_days_fraction,-0,False,0,0
+wine_red,Wine Red,wine_red_fg_eaten,0,False,8,0.000130686,wine_red_days_fraction,0,False,10,0.000361933
+fermented_milk,Fermented Milk,fermented_milk_fg_eaten,-0,False,9,-0.000296084,fermented_milk_days_fraction,-0,False,0,0
+legumes,Legumes,legumes_fg_eaten,-0,False,0,0,legumes_days_fraction,0,False,9,0.00023183
+savory_bakery_and_crackers,Savory Bakery And Crackers,savory_bakery_and_crackers_fg_eaten,-0,False,6,-0.000127797,savory_bakery_and_crackers_days_fraction,-0,False,9,-0.000185468
+processed_cheese,Processed Cheese,processed_cheese_fg_eaten,-0,False,8,-0.000295668,processed_cheese_days_fraction,-0,False,1,-2.51284e-05
+dairy_based_spreads,Dairy Based Spreads,dairy_based_spreads_fg_eaten,-0,False,7,-0.000242137,dairy_based_spreads_days_fraction,-0,False,0,0
+fermented_umami,Fermented Umami,fermented_umami_fg_eaten,-0,False,4,-7.27956e-05,fermented_umami_days_fraction,-0,False,7,-0.000303704
+herbs,Herbs,herbs_fg_eaten,-0,False,7,-0.000159892,herbs_days_fraction,-0,False,0,0
+savory_snacks,Savory Snacks,savory_snacks_fg_eaten,0,False,7,0.000209671,savory_snacks_days_fraction,0,False,4,0.00021804
+brined_cheese,Brined Cheese,brined_cheese_fg_eaten,0,False,1,5.18934e-06,brined_cheese_days_fraction,0,False,6,6.97642e-05
+dark_chocolate,Dark Chocolate,dark_chocolate_fg_eaten,-0,False,0,0,dark_chocolate_days_fraction,0,False,6,0.000139511
+plant_based_savory_spreads,Plant Based Savory Spreads,plant_based_savory_spreads_fg_eaten,0,False,6,0.000301729,plant_based_savory_spreads_days_fraction,0,False,0,0
+spirits_rtd_seltzer,Spirits Rtd Seltzer,spirits_rtd_seltzer_fg_eaten,0,False,6,0.000148967,spirits_rtd_seltzer_days_fraction,0,False,4,0.000132865
+syrup_or_concentrate,Syrup Or Concentrate,syrup_or_concentrate_fg_eaten,-0,False,6,-0.000152483,syrup_or_concentrate_days_fraction,0,False,0,0
+cocoa_powder_or_drink,Cocoa Powder Or Drink,cocoa_powder_or_drink_fg_eaten,-0,False,5,-9.40472e-05,cocoa_powder_or_drink_days_fraction,-0,False,5,-0.000142737
+rtd_tea_non_sugary,Rtd Tea Non Sugary,rtd_tea_non_sugary_fg_eaten,-0,False,1,-1.7364e-06,rtd_tea_non_sugary_days_fraction,-0,False,5,-0.000272491
+smoothie_or_puree,Smoothie Or Puree,smoothie_or_puree_fg_eaten,0,False,5,0.000126738,smoothie_or_puree_days_fraction,0,False,0,0
+sourdough_fermented_breads,Sourdough Fermented Breads,sourdough_fermented_breads_fg_eaten,0,False,5,8.75852e-05,sourdough_fermented_breads_days_fraction,0,False,0,0
+biscuits_and_dry_baked_goods,Biscuits And Dry Baked Goods,biscuits_and_dry_baked_goods_fg_eaten,-0,False,4,-6.19424e-05,biscuits_and_dry_baked_goods_days_fraction,-0,False,0,0
+brewed_tea,Brewed Tea,brewed_tea_fg_eaten,0,False,4,7.17127e-05,brewed_tea_days_fraction,0,False,0,0
+spicy_sauces,Spicy Sauces,spicy_sauces_fg_eaten,0,False,4,8.61608e-05,spicy_sauces_days_fraction,0,False,0,0
+eggs,Eggs,eggs_fg_eaten,0,False,1,2.27412e-05,eggs_days_fraction,0,False,3,8.37313e-05
+fresh_red_meat,Fresh Red Meat,fresh_red_meat_fg_eaten,0,False,3,9.68101e-05,fresh_red_meat_days_fraction,0,False,0,0
+algae_seaweed,Algae Seaweed,algae_seaweed_fg_eaten,-0,False,2,-4.69271e-05,algae_seaweed_days_fraction,0,False,0,0
+dry_seasonings,Dry Seasonings,dry_seasonings_fg_eaten,0,False,2,1.64502e-05,dry_seasonings_days_fraction,0,False,0,0
+rtd_tea_sugary,Rtd Tea Sugary,rtd_tea_sugary_fg_eaten,-0,False,2,-2.95142e-05,rtd_tea_sugary_days_fraction,-0,False,0,0
+vegan_alternatives,Vegan Alternatives,vegan_alternatives_fg_eaten,0,False,2,1.55371e-05,vegan_alternatives_days_fraction,0,False,1,5.45205e-05
+animal_fat_based_spreads,Animal Fat Based Spreads,animal_fat_based_spreads_fg_eaten,0,False,1,1.5329e-05,animal_fat_based_spreads_days_fraction,0,False,0,0
+candy_gummy,Candy Gummy,candy_gummy_fg_eaten,0,False,1,2.53481e-06,candy_gummy_days_fraction,0,False,0,0
+canned_or_cooked_fruit,Canned Or Cooked Fruit,canned_or_cooked_fruit_fg_eaten,-0,False,1,1.18005e-05,canned_or_cooked_fruit_days_fraction,0,False,0,0
+dumpling_pasta,Dumpling Pasta,dumpling_pasta_fg_eaten,0,False,0,0,dumpling_pasta_days_fraction,0,False,1,9.80635e-06
+fermented_pickled_vegetables,Fermented Pickled Vegetables,fermented_pickled_vegetables_fg_eaten,0,False,1,6.0183e-05,fermented_pickled_vegetables_days_fraction,0,False,0,0
+gluten_free_pasta,Gluten Free Pasta,gluten_free_pasta_fg_eaten,0,False,0,0,gluten_free_pasta_days_fraction,0,False,1,1.60571e-05
+milk_dessert,Milk Dessert,milk_dessert_fg_eaten,-0,False,1,-7.92388e-06,milk_dessert_days_fraction,-0,False,0,0
+other_chocolate,Other Chocolate,other_chocolate_fg_eaten,0,False,1,2.08175e-05,other_chocolate_days_fraction,0,False,0,0
+other_sauces,Other Sauces,other_sauces_fg_eaten,0,False,1,2.84762e-05,other_sauces_days_fraction,-0,False,0,0
+processed_fruit_products,Processed Fruit Products,processed_fruit_products_fg_eaten,-0,False,0,0,processed_fruit_products_days_fraction,-0,False,1,-8.32258e-06
+yeast_leavened_pastries,Yeast Leavened Pastries,yeast_leavened_pastries_fg_eaten,-0,False,1,-3.80508e-06,yeast_leavened_pastries_days_fraction,-0,False,0,0
+aged_cheese,Aged Cheese,aged_cheese_fg_eaten,-0,False,0,0,aged_cheese_days_fraction,0,False,0,0
+beer_lager,Beer Lager,beer_lager_fg_eaten,0,False,0,0,beer_lager_days_fraction,0,False,0,0
+beer_mixed_nonstandard,Beer Mixed Nonstandard,beer_mixed_nonstandard_fg_eaten,0,False,0,0,beer_mixed_nonstandard_days_fraction,0,False,0,0
+cakes_and_batter_based_desserts,Cakes And Batter Based Desserts,cakes_and_batter_based_desserts_fg_eaten,0,False,0,0,cakes_and_batter_based_desserts_days_fraction,0,False,0,0
+candy_hard_or_lozenge,Candy Hard Or Lozenge,candy_hard_or_lozenge_fg_eaten,-0,False,0,0,candy_hard_or_lozenge_days_fraction,-0,False,0,0
+carbonated_soft_drinks,Carbonated Soft Drinks,carbonated_soft_drinks_fg_eaten,0,False,0,0,carbonated_soft_drinks_days_fraction,0,False,0,0
+cereal_bars_snacks,Cereal Bars Snacks,cereal_bars_snacks_fg_eaten,-0,False,0,0,cereal_bars_snacks_days_fraction,-0,False,0,0
+chewing_gum,Chewing Gum,chewing_gum_fg_eaten,0,False,0,0,chewing_gum_days_fraction,0,False,0,0
+coffee,Coffee,coffee_fg_eaten,-0,False,0,0,coffee_days_fraction,0,False,0,0
+cream_and_culinary_dairy,Cream And Culinary Dairy,cream_and_culinary_dairy_fg_eaten,0,False,0,0,cream_and_culinary_dairy_days_fraction,-0,False,0,0
+cream_and_custard_desserts,Cream And Custard Desserts,cream_and_custard_desserts_fg_eaten,0,False,0,0,cream_and_custard_desserts_days_fraction,-0,False,0,0
+cruciferous_vegetables,Cruciferous Vegetables,cruciferous_vegetables_fg_eaten,0,False,0,0,cruciferous_vegetables_days_fraction,0,False,0,0
+diluted_or_nectar_juice,Diluted Or Nectar Juice,diluted_or_nectar_juice_fg_eaten,-0,False,0,0,diluted_or_nectar_juice_days_fraction,0,False,0,0
+enriched_sweet_breads,Enriched Sweet Breads,enriched_sweet_breads_fg_eaten,0,False,0,0,enriched_sweet_breads_days_fraction,0,False,0,0
+filled_chocolate_praline,Filled Chocolate Praline,filled_chocolate_praline_fg_eaten,-0,False,0,0,filled_chocolate_praline_days_fraction,0,False,0,0
+fresh_white_meat,Fresh White Meat,fresh_white_meat_fg_eaten,-0,False,0,0,fresh_white_meat_days_fraction,0,False,0,0
+fried_and_ultra_processed_sweets,Fried And Ultra Processed Sweets,fried_and_ultra_processed_sweets_fg_eaten,-0,False,0,0,fried_and_ultra_processed_sweets_days_fraction,-0,False,0,0
+frozen_desserts_and_ice_cream,Frozen Desserts And Ice Cream,frozen_desserts_and_ice_cream_fg_eaten,-0,False,0,0,frozen_desserts_and_ice_cream_days_fraction,0,False,0,0
+fruit_puree_juice_smoothie,Fruit Puree Juice Smoothie,fruit_puree_juice_smoothie_fg_eaten,-0,False,0,0,fruit_puree_juice_smoothie_days_fraction,-0,False,0,0
+kefir,Kefir,kefir_fg_eaten,-0,False,0,0,kefir_days_fraction,-0,False,0,0
+mate_drinks,Mate Drinks,mate_drinks_fg_eaten,-0,False,0,0,mate_drinks_days_fraction,0,False,0,0
+mold_ripened_cheese,Mold Ripened Cheese,mold_ripened_cheese_fg_eaten,0,False,0,0,mold_ripened_cheese_days_fraction,0,False,0,0
+mushrooms_and_fungi,Mushrooms And Fungi,mushrooms_and_fungi_fg_eaten,-0,False,0,0,mushrooms_and_fungi_days_fraction,-0,False,0,0
+non_fish_seafood,Non Fish Seafood,non_fish_seafood_fg_eaten,0,False,0,0,non_fish_seafood_days_fraction,0,False,0,0
+oils_and_fats,Oils And Fats,oils_and_fats_fg_eaten,-0,False,0,0,oils_and_fats_days_fraction,0,False,0,0
+other_non_juice_drink,Other Non Juice Drink,other_non_juice_drink_fg_eaten,-0,False,0,0,other_non_juice_drink_days_fraction,-0,False,0,0
+other_yogurt,Other Yogurt,other_yogurt_fg_eaten,0,False,0,0,other_yogurt_days_fraction,0,False,0,0
+pickled_condiments,Pickled Condiments,pickled_condiments_fg_eaten,-0,False,0,0,pickled_condiments_days_fraction,-0,False,0,0
+plant_based_yogurt,Plant Based Yogurt,plant_based_yogurt_fg_eaten,-0,False,0,0,plant_based_yogurt_days_fraction,-0,False,0,0
+prepared_pasta_dish,Prepared Pasta Dish,prepared_pasta_dish_fg_eaten,-0,False,0,0,prepared_pasta_dish_days_fraction,0,False,0,0
+probiotic_yogurt,Probiotic Yogurt,probiotic_yogurt_fg_eaten,0,False,0,0,probiotic_yogurt_days_fraction,0,False,0,0
+processed_meat,Processed Meat,processed_meat_fg_eaten,-0,False,0,0,processed_meat_days_fraction,-0,False,0,0
+refined_sweetened_cereals,Refined Sweetened Cereals,refined_sweetened_cereals_fg_eaten,0,False,0,0,refined_sweetened_cereals_days_fraction,-0,False,0,0
+sheep_goat_yogurt,Sheep Goat Yogurt,sheep_goat_yogurt_fg_eaten,0,False,0,0,sheep_goat_yogurt_days_fraction,-0,False,0,0
+skyr_quark,Skyr Quark,skyr_quark_fg_eaten,0,False,0,0,skyr_quark_days_fraction,0,False,0,0
+stuffed_pasta,Stuffed Pasta,stuffed_pasta_fg_eaten,0,False,0,0,stuffed_pasta_days_fraction,0,False,0,0
+sweetened_yogurt,Sweetened Yogurt,sweetened_yogurt_fg_eaten,-0,False,0,0,sweetened_yogurt_days_fraction,0,False,0,0
+whole_grain_minimally_processed,Whole Grain Minimally Processed,whole_grain_minimally_processed_fg_eaten,-0,False,0,0,whole_grain_minimally_processed_days_fraction,0,False,0,0
+wholegrain_multigrain_breads,Wholegrain Multigrain Breads,wholegrain_multigrain_breads_fg_eaten,-0,False,0,0,wholegrain_multigrain_breads_days_fraction,-0,False,0,0
+wine_white,Wine White,wine_white_fg_eaten,0,False,0,0,wine_white_days_fraction,0,False,0,0

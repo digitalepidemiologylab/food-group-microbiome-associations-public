@@ -1,0 +1,150 @@
+{
+  "alcoholic_beverages_fg_eaten": [
+    "non_alcoholic_alternatives_fg_eaten",
+    "spirits_rtd_seltzer_fg_eaten",
+    "wine_others_fg_eaten",
+    "beer_mixed_nonstandard_fg_eaten",
+    "wine_white_fg_eaten",
+    "wine_red_fg_eaten",
+    "beer_lager_fg_eaten",
+    "beer_ale_fg_eaten"
+  ],
+  "bread_fg_eaten": [
+    "white_refined_breads_fg_eaten",
+    "wholegrain_multigrain_breads_fg_eaten",
+    "enriched_sweet_breads_fg_eaten",
+    "sourdough_fermented_breads_fg_eaten"
+  ],
+  "breakfast_cereals_fg_eaten": [
+    "whole_grain_minimally_processed_fg_eaten",
+    "refined_sweetened_cereals_fg_eaten",
+    "muesli_granola_fg_eaten",
+    "cereal_bars_snacks_fg_eaten"
+  ],
+  "cheese_fg_eaten": [
+    "mixed_dish_cheese_containing_fg_eaten",
+    "fresh_cheese_fg_eaten",
+    "mold_ripened_cheese_fg_eaten",
+    "aged_cheese_fg_eaten",
+    "processed_cheese_fg_eaten",
+    "brined_cheese_fg_eaten"
+  ],
+  "chocolates_candies_sweets_fg_eaten": [
+    "filled_chocolate_praline_fg_eaten",
+    "other_chocolate_fg_eaten",
+    "candy_hard_or_lozenge_fg_eaten",
+    "candy_gummy_fg_eaten",
+    "dark_chocolate_fg_eaten",
+    "chewing_gum_fg_eaten",
+    "cocoa_powder_or_drink_fg_eaten"
+  ],
+  "fruits_fg_eaten": [
+    "canned_or_cooked_fruit_fg_eaten",
+    "dried_fruit_fg_eaten",
+    "fresh_whole_fruit_fg_eaten",
+    "fruit_puree_juice_smoothie_fg_eaten",
+    "olives_and_avocado_fg_eaten",
+    "processed_fruit_products_fg_eaten"
+  ],
+  "juices_syrups_fg_eaten": [
+    "diluted_or_nectar_juice_fg_eaten",
+    "syrup_or_concentrate_fg_eaten",
+    "other_non_juice_drink_fg_eaten",
+    "pure_juice_fg_eaten",
+    "smoothie_or_puree_fg_eaten",
+    "shots_functional_fg_eaten"
+  ],
+  "meat_fg_eaten": [
+    "fresh_red_meat_fg_eaten",
+    "mixed_dishes_and_sandwiches_fg_eaten",
+    "fresh_white_meat_fg_eaten",
+    "processed_meat_fg_eaten"
+  ],
+  "milk_and_dairy_alternatives_fg_eaten": [
+    "milk_dessert_fg_eaten",
+    "plain_milk_fg_eaten",
+    "fermented_milk_fg_eaten",
+    "plant_based_milk_alternatives_fg_eaten",
+    "cream_and_culinary_dairy_fg_eaten",
+    "flavored_milk_drink_fg_eaten",
+    "protein_milk_or_supplement_fg_eaten"
+  ],
+  "pasta_and_noodles_fg_eaten": [
+    "prepared_pasta_dish_fg_eaten",
+    "dumpling_pasta_fg_eaten",
+    "noodles_instant_or_asian_fg_eaten",
+    "plain_pasta_fg_eaten",
+    "stuffed_pasta_fg_eaten",
+    "wholegrain_or_altgrain_pasta_fg_eaten",
+    "gluten_free_pasta_fg_eaten",
+    "legume_high_protein_pasta_fg_eaten"
+  ],
+  "rice_and_grains_fg_eaten": [
+    "processed_grain_fg_eaten",
+    "whole_grain_fg_eaten",
+    "refined_grain_fg_eaten"
+  ],
+  "sauces_and_condiments_fg_eaten": [
+    "fat_emulsion_sauces_fg_eaten",
+    "pickled_condiments_fg_eaten",
+    "other_sauces_fg_eaten",
+    "tomato_based_fg_eaten",
+    "spicy_sauces_fg_eaten",
+    "salad_dressings_fg_eaten",
+    "dry_seasonings_fg_eaten",
+    "fermented_umami_fg_eaten",
+    "vinegar_condiments_fg_eaten"
+  ],
+  "seafood_fg_eaten": [
+    "fish_fg_eaten",
+    "non_fish_seafood_fg_eaten"
+  ],
+  "spreads_and_dips_fg_eaten": [
+    "plant_based_savory_spreads_fg_eaten",
+    "dairy_based_spreads_fg_eaten",
+    "sweet_spreads_fg_eaten",
+    "meat_and_fish_spreads_fg_eaten",
+    "animal_fat_based_spreads_fg_eaten"
+  ],
+  "sweet_bakery_fg_eaten": [
+    "biscuits_and_dry_baked_goods_fg_eaten",
+    "fried_and_ultra_processed_sweets_fg_eaten",
+    "cakes_and_batter_based_desserts_fg_eaten",
+    "yeast_leavened_pastries_fg_eaten",
+    "fruit_based_pastries_fg_eaten",
+    "cream_and_custard_desserts_fg_eaten"
+  ],
+  "tea_and_coffee_beverages_fg_eaten": [
+    "coffee_fg_eaten",
+    "rtd_tea_sugary_fg_eaten",
+    "brewed_tea_fg_eaten",
+    "mate_drinks_fg_eaten",
+    "kombucha_fg_eaten",
+    "other_related_beverages_fg_eaten",
+    "rtd_tea_non_sugary_fg_eaten"
+  ],
+  "vegetables_fg_eaten": [
+    "root_tuber_vegetables_fg_eaten",
+    "cruciferous_vegetables_fg_eaten",
+    "other_vegetables_fg_eaten",
+    "processed_vegetable_dishes_fg_eaten",
+    "mushrooms_and_fungi_fg_eaten",
+    "fruiting_vegetables_fg_eaten",
+    "leafy_vegetables_fg_eaten",
+    "fermented_pickled_vegetables_fg_eaten",
+    "allium_vegetables_fg_eaten",
+    "algae_seaweed_fg_eaten",
+    "herbs_fg_eaten"
+  ],
+  "yogurts_fg_eaten": [
+    "curd_fg_eaten",
+    "sweetened_yogurt_fg_eaten",
+    "probiotic_yogurt_fg_eaten",
+    "plain_yogurt_fg_eaten",
+    "other_yogurt_fg_eaten",
+    "plant_based_yogurt_fg_eaten",
+    "kefir_fg_eaten",
+    "sheep_goat_yogurt_fg_eaten",
+    "skyr_quark_fg_eaten"
+  ]
+}

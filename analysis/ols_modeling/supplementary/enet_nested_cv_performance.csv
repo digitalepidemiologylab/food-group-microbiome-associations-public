@@ -1,0 +1,4 @@
+model,n_participants,n_candidate_foods,outer_cv,inner_cv,r2_fold_mean,r2_fold_sd,r2_fold_min,r2_fold_max,r2_pooled_mean,r2_pooled_sd,rmse_fold_mean,rmse_fold_sd,rmse_fold_min,rmse_fold_max,rmse_pooled_mean,rmse_pooled_sd,foods_selected_per_fold_median,foods_selected_per_fold_q1,foods_selected_per_fold_q3,final_alpha,final_l1_ratio,final_n_foods_selected
+covariates_only,925,0,10 x repeated 10-fold,,0.149748,0.0851931,-0.0742574,0.353689,0.158473,0.00352788,0.48773,0.0435857,0.38317,0.600508,0.489614,0.00102594,,,,,,0
+covariates_plus_intake_amounts,925,124,10 x repeated 10-fold,10-fold,0.164161,0.0794559,-0.0336385,0.36415,0.172716,0.00362104,0.483635,0.0426104,0.387483,0.592231,0.485452,0.00106318,20,15,29,0.220872,0.1,28
+covariates_plus_consumption_frequencies,925,124,10 x repeated 10-fold,10-fold,0.161593,0.0810367,-0.0509619,0.389533,0.170805,0.00401825,0.484267,0.0417862,0.37967,0.590628,0.486013,0.00117746,11,7,16,0.312169,0.1,12

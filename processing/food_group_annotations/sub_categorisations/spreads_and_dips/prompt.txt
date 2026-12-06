@@ -1,0 +1,115 @@
+Here are the barcoded foods for the {spreads_and_dips_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"animal_fat_based_spreads"
+"dairy_based_spreads"
+"meat_and_fish_spreads"
+"plant_based_savory_spreads"
+"sweet_spreads"
+"not_relevant"
+
+Use the following rules:
+
+Classify as **animal_fat_based_spreads** if the item is primarily a fat-based spread made from animal fats.
+This includes butter (plain, salted, herb), butter blends with vegetable oils, margarine, and cholesterol-lowering fat spreads.
+Examples include butter, herb butter, Lätta, Rama, Becel, Pro Activ, and cheese butter.
+Typical category signals include: en:butter, en:margarine, en:fat-spread.
+
+Classify as **dairy_based_spreads** if the item is a dairy-based spread or dip where milk proteins are a main component.
+This includes cream cheese, cheese spreads, Cantadou, sour cream, tzatziki, raita, dairy cream spreads, and dairy based mousses.
+Examples include cheese spread, cream cheese, sour cream, yogurt-based dips, and Philadelphia-type products.
+Typical category signals include: en:cream-cheese, en:cheese-spread, en:sour-cream, en:yogurt-dip.
+
+Classify as **meat_and_fish_spreads** if the item is a spread, paste, mousse, or terrine made from meat or fish.
+This includes meat pâté, terrines, liver pâté, foie gras, poultry spread, tuna spread, tuna mousse, anchovy paste, and fish mousses.
+Examples include pâté de campagne, goose liver mousse, tuna spread, and anchovy paste.
+Typical category signals include: en:pate, en:terrine, en:meat-spread, en:fish-spread.
+
+Classify as **plant_based_savory_spreads** if the item is a savory spread or dip made primarily from plant ingredients.
+This includes hummus, baba ganoush, eggplant caviar, vegetable spreads, tapenade, ajvar, guacamole, miso, tahini, nut and seed butters, and vegan sandwich spreads.
+This category also includes plant-based cheese alternatives and plant-based meat or fish style spreads.
+Examples include hummus, tahini, peanut butter (unsweetened), almond or cashew purée, olive tapenade, and vegetable spreads.
+Typical category signals include: en:hummus, en:tahini, en:vegetable-spread, en:nut-butter, en:plant-based.
+
+Classify as **sweet_spreads** if the item is primarily sweet or dessert-like.
+This includes jams, jellies, marmalades, honey, fruit curds, chestnut cream, marroni purée, praliné, chocolate hazelnut spreads, sweet nut creams, and fruit compotes.
+Examples include jam, honey, Nutella, chestnut cream, lemon curd, and chocolate spreads.
+Typical category signals include: en:jam, en:honey, en:chocolate-spread, en:fruit-spread, en:sweet-spread.
+
+Classify as **not_relevant** if the item is clearly not a spread or dip.
+This includes sauces meant for cooking or pouring rather than spreading, condiments not typically used as spreads, snack products with dip components sold as a kit, beverages, supplements, non-food items, and products whose form or usage clearly falls outside spreads and dips.
+
+Important prioritization rules:
+
+* If the item is clearly sweet or dessert-like, classify as sweet_spreads even if it contains dairy or nuts.
+* If the item is meat or fish based, always classify as meat_and_fish_spreads.
+* If the item is butter, margarine, or a fat-dominant spread, classify as animal_fat_based_spreads even if dairy is present.
+* If the item is plant-based and savory, classify as plant_based_savory_spreads.
+* Use dairy_based_spreads only for dairy-rich spreads that are not primarily butter or fat.
+* Use not_relevant only when the product clearly does not function as a spread or dip.
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly spreads or dips.
+Using the **product name only**, classify each item into one of the following categories:
+
+"animal_fat_based_spreads"
+"dairy_based_spreads"
+"meat_and_fish_spreads"
+"plant_based_savory_spreads"
+"sweet_spreads"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**animal_fat_based_spreads:**
+If the name refers to a fat-based spread primarily made from animal fats.
+This includes butter (plain, salted, herb), butter blends with vegetable oils, margarine, and cholesterol-lowering fat spreads.
+Typical name signals include butter, beurre, butter blend, margarine, rama, letta, becel, pro activ.
+
+**dairy_based_spreads:**
+If the name refers to a dairy-based spread or dip where milk proteins are a main component and the product is not primarily butter or fat.
+This includes cream cheese, cheese spreads, Cantadou, sour cream, tzatziki, raita, yogurt-based dips, and dairy mousses.
+Typical name signals include cheese spread, cream cheese, fromage frais, sour cream, crème, yogurt, cantadou, philadelphia.
+
+**meat_and_fish_spreads:**
+If the name refers to a spread, paste, mousse, or terrine made from meat or fish.
+This includes pâté, terrine, liver mousse, foie gras, poultry spread, tuna spread, tuna mousse, anchovy paste, fish mousse, and similar products.
+Typical name signals include pâté, pate, terrine, liver, foie, tuna, thon, anchovy, fish spread.
+
+**plant_based_savory_spreads:**
+If the name refers to a savory spread or dip made primarily from plant ingredients.
+This includes hummus, baba ganoush, eggplant caviar, vegetable spreads, tapenade, ajvar, guacamole, miso, tahini, nut and seed butters, vegan spreads, and plant-based cheese or meat style spreads.
+Typical name signals include hummus, tahini, miso, tapenade, olive, vegetable spread, vegan, plant, nut butter, almond, cashew, peanut, sesame.
+
+**sweet_spreads:**
+If the name refers to a sweet or dessert-like spread.
+This includes jams, jellies, marmalades, honey, fruit curds, chestnut cream, marroni purée, praliné, chocolate hazelnut spreads, sweet nut creams, and fruit compotes.
+Typical name signals include jam, jelly, marmalade, honey, chocolate spread, hazelnut, nutella, praliné, chestnut, marron, fruit spread.
+
+**not_relevant:**
+If the name clearly does not refer to a spread or dip.
+This includes sauces primarily meant for pouring or cooking, condiments not typically used as spreads, snack kits with dips, beverages, supplements, desserts not used as spreads, and non-food or unclear items.
+
+Important prioritization rules:
+
+* If the name clearly indicates a sweet or dessert-like product, classify as sweet_spreads even if it contains dairy or nuts.
+* If the name indicates meat or fish, always classify as meat_and_fish_spreads.
+* If the name indicates butter, margarine, or a fat-dominant spread, classify as animal_fat_based_spreads.
+* If the name clearly indicates a plant-based savory product, classify as plant_based_savory_spreads.
+* Use dairy_based_spreads only for dairy-rich spreads that are not primarily butter or fat.
+* Use not_relevant only when the product clearly does not function as a spread or dip.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.

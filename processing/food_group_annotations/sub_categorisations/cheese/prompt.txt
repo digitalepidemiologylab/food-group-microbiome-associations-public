@@ -1,0 +1,89 @@
+Here are the barcoded foods for the {cheese_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"fresh_cheese"
+"aged_cheese"
+"mold_ripened_cheese"
+"brined_cheese"
+"processed_cheese"
+"mixed_dish_cheese_containing"
+"not_relevant"
+
+Use the following rules:
+
+Classify as fresh_cheese if the item is a fresh or minimally aged cheese, typically high moisture and intended for immediate consumption. Include quark, séré, fromage blanc, faisselle, cottage cheese, mascarpone, and pasta filata fresh cheeses such as mozzarella (cow or buffalo), mozzarella minis, and burrata. Typical category signals include: en:quarks, en:fromages-blancs, en:faiselles, en:cottage-cheeses, en:fresh-cheeses, en:cream-cheeses (when clearly a fresh cheese), en:stretched-curd-cheeses, en:mozzarella, en:buffalo-mozzarella, en:mozzarella-di-bufala-campana, en:burrata. Product name cues include "quark", "séré", "fromage blanc", "faisselle", "cottage", "mascarpone", "mozzarella", "burrata".
+
+Classify as aged_cheese if the item is a ripened non-mold cheese that is semi-hard to extra-hard, including gruyère, appenzeller, tomme styles, gouda, asiago, and grating cheeses like parmigiano reggiano, grana padano, and sbrinz. Include grated/râpé/gerieben versions of these cheeses. Typical category signals include: en:hard-cheeses, en:semi-hard-cheeses (if present), en:cheeses-from-switzerland, en:swiss-gruyeres, en:appenzeller-cheese, en:gouda, en:asiago, en:mountain-cheeses, en:tomme-cheese-from-cow-s-milk, en:grated-cheese, en:parmigiano-reggiano, en:grana-padano. Product name cues include "gruyère", "gruyere", "appenzeller", "tomme", "gouda", "asiago", "parmigiano", "parmesan", "grana", "sbrinz", "râpé", "gerieben".
+
+Classify as mold_ripened_cheese if the item is a mold ripened cheese, including blue veined cheeses (roquefort, bleu, persillé) and bloomy rind cheeses (brie, camembert type). Typical category signals include: en:blue-veined-cheeses, en:french-blue-veined-cheeses, en:roquefort-cheeses, en:soft-cheeses-with-bloomy-rind, en:bries. Product name cues include "roquefort", "bleu", "blue", "persillé", "persille", "brie", "camembert".
+
+Classify as brined_cheese if the item is a cheese stored or matured in brine, including feta and similar white brined cheeses. Typical category signals include: en:feta, en:feta-cubes, en:feta-blocs, and brine cues such as "in Salzlake", "saumure", "in brine", "salt brine". Product name cues include "feta", "salzlake", "saumure".
+
+Classify as processed_cheese if the item is a processed or industrial cheese product where processing is central, including processed slices, melted cheese products, cheese spreads, aperitif processed cheeses, and spreadable flavored processed cheeses. Typical category signals include: en:processed-cheese, en:melted-cheese, en:cheese-spreads, en:spreads, en:salted-spreads, en:sliced-cheeses (when clearly processed), en:industrial-cheese. Product name cues include "apérifrais", "aperifrais", "schmelzkäse", "fromage fondu", "processed".
+
+Classify as mixed_dish_cheese_containing if the item is a composite food or prepared dish where cheese is an ingredient but the product is not primarily a cheese item. Include fondue meals, cheese sandwiches, quiches, cheese pies, and breaded or fried cheese snacks like mozzarella sticks. Typical category signals include: en:meals, en:one-dish-meals, en:sandwiches, en:pizzas-pies-and-quiches, en:quiches, en:cheese-pies, en:mozzarella-sticks, en:breaded-products, en:fried-foods, en:snacks.
+
+Classify as not_relevant if the item is clearly not a cheese or cheese-containing product.
+
+Important prioritization rules:
+
+* If the item is a composite dish (meals, sandwiches, quiche, breaded/fried cheese), classify as mixed_dish_cheese_containing even if cheese terms appear.
+* If the item is clearly feta or explicitly in brine, classify as brined_cheese even if also labeled as a general cheese.
+* If the item is clearly mold ripened (blue or brie type), classify as mold_ripened_cheese.
+* If the item is clearly processed (processed-cheese, melted-cheese, spreads, aperitif cheeses), classify as processed_cheese.
+* Otherwise, classify fresh high moisture cheeses (including mozzarella and burrata) as fresh_cheese and ripened firm cheeses as aged_cheese.
+
+Return a CSV with columns: "barcode","category".
+Only output the CSV.
+
+
+
+
+
+=========================================================================================================================================================
+
+I have these food names that are possibly cheese or cheese-containing products.
+Using the **product name only**, classify each item into one of the following categories:
+
+"fresh_cheese"
+"aged_cheese"
+"mold_ripened_cheese"
+"brined_cheese"
+"processed_cheese"
+"mixed_dish_cheese_containing"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**fresh_cheese:**
+If the name refers to a fresh or minimally aged cheese with high moisture and short or no ripening. This includes quark, séré, cottage cheese, Hüttenkäse, ricotta, petit-suisse, fromage blanc, fromage frais, faisselle, cream cheese, Philadelphia, Saint Môret, Kiri, mascarpone, mozzarella (cow or buffalo), burrata, fior di latte, and fresh goat cheese explicitly labeled as frais or fresh.
+
+**aged_cheese:**
+If the name refers to a ripened non-mold cheese that is semi-hard to hard or extra-hard. This includes alpine and mountain cheeses such as gruyère, emmental, appenzeller, comté, etivaz, bergkäse, tomme, asiago, gouda, edam, tilsiter, leerdammer, raclette cheese, as well as hard or grating cheeses such as parmesan, parmigiano reggiano, grana padano, sbrinz, pecorino. Halloumi and grill cheeses should also be classified here.
+
+**mold_ripened_cheese:**
+If the name explicitly refers to a mold ripened cheese. This includes blue veined cheeses such as roquefort, gorgonzola, bleu, blue cheese, persillé, as well as bloomy rind cheeses such as brie, camembert, caprice des dieux, and similar white rind cheeses.
+
+**brined_cheese:**
+If the name refers to a cheese stored or matured in brine. This includes feta, white cheese, schafkäse in brine, or products explicitly mentioning brine, salzlake, saumure, or similar terms.
+
+**processed_cheese:**
+If the name refers to a processed or industrial cheese product where processing is central. This includes processed cheese, schmelzkäse, la vache qui rit, gerber, cheese spreads, aperitif cheeses, cheese slices, cheese triangles, flavored spreadable cheeses, cheese substitutes, and vegan or plant based cheeses (eg cashew, almond, soy based). Vegan fondue products should also be classified here.
+
+**mixed_dish_cheese_containing:**
+If the name refers to a prepared or composite food where cheese is an ingredient but not the primary product. This includes fondue meals, cheese sandwiches, burgers, wraps, quiches, cheese pies, lasagna, gratins, breaded or fried cheese snacks such as mozzarella sticks, and similar dishes.
+
+**not_relevant:**
+If the name is clearly not a cheese or cheese-containing product, or if it refers to desserts or foods where cheese is not the primary component. This includes cheesecakes, sweet desserts, non-dairy foods, beverages, or unrelated grocery items.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.
+
+
+
+
+

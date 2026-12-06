@@ -1,0 +1,4 @@
+model,reference,n_folds,delta_r2_fold_mean,delta_r2_fold_sd,delta_r2_fold_min,delta_r2_fold_max,delta_r2_pooled_mean,delta_r2_pooled_sd,delta_rmse_fold_mean,delta_rmse_fold_sd,pct_folds_model_better,corrected_t,corrected_p
+covariates_plus_intake_amounts,covariates_only,100,0.0144136,0.0208854,-0.0593588,0.0738561,0.0142434,0.00383451,-0.00409519,0.00582193,80,1.98746,0.0496337
+covariates_plus_consumption_frequencies,covariates_only,100,0.0118458,0.0201271,-0.062172,0.0441054,0.0123317,0.00296285,-0.00346336,0.0056521,76,1.69493,0.093232
+covariates_plus_intake_amounts,covariates_plus_consumption_frequencies,100,0.00256781,0.0196787,-0.0782865,0.0519613,0.00191169,0.00450703,-0.000631833,0.0055999,57,0.375781,0.707884

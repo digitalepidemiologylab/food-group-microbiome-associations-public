@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+
+.env
+processing/.env
+
+*.psd
+
+.DS_Store
+*.swp
+
+# Environments and editors
+.venv/
+.vscode/
+.idea/
+.Rhistory
+.RData
+.Rproj.user/
+
+# Claude Code worktrees
+.claude/
+
+# Input data: restricted, not distributed (see data/README.md)
+/data/*
+!/data/README.md
+!/data/sub_categories_dict.json
+analysis/**/data/
+processing/**/data/
+
+# Participant-level outputs: regenerate them from the restricted data, never commit them
+analysis/dmm_modeling/dmm_diets/dmm_itemcounts/diet_groups_dmm_k*.csv
+analysis/dmm_modeling/dmm_diets/dmm_mealcounts/
+
+# BIRDMAn: only results/differential_taxa.tsv is distributed
+analysis/birdman_analysis/slurm_outputs/*/*/results/beta_var.tsv
+analysis/birdman_analysis/slurm_outputs/*/*/inferences/
+analysis/birdman_analysis/slurm_outputs/*/*/logs/
+analysis/birdman_analysis/topn_plots/**/*.png

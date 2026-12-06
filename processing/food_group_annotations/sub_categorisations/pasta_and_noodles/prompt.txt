@@ -1,0 +1,157 @@
+Here are barcoded foods related to pasta and noodles.
+Each row contains multiple fields describing the product:
+product_name, generic_name, barcode, food_groups, and categories.
+
+Task:
+Using ALL available information, classify each item into exactly ONE of the following categories:
+
+"plain_pasta"
+"wholegrain_or_altgrain_pasta"
+"legume_high_protein_pasta"
+"gluten_free_pasta"
+"stuffed_pasta"
+"dumpling_pasta"
+"noodles_instant_or_asian"
+"prepared_pasta_dish"
+"not_relevant"
+
+Definitions and rules:
+
+1) prepared_pasta_dish  
+Classify here if the product is a prepared or ready to eat meal centered on pasta or noodles.  
+Includes lasagne ready meals, pasta bolognese, pasta carbonara, pasta with sauce, pasta salads, microwave meals, composite foods.  
+Triggers include food_groups such as composite-foods or one-dish-meals, or categories like meals, pasta-dishes, prepared-lasagne, pasta-salads, microwave-meals.
+
+2) stuffed_pasta  
+Any pasta that is filled, regardless of filling type or shelf stability.  
+Includes ravioli, tortellini, tortelloni, agnolotti, girasoli, saccottini, maultaschen.  
+Triggers include categories like stuffed-pastas, ravioli, tortellini, tortelloni, agnolotti.
+
+3) dumpling_pasta  
+Soft dough pasta and dumplings made from potato and or egg based dough.  
+Includes gnocchi, potato gnocchi, spätzli, spätzle, knöpfli.  
+Triggers include gnocchi, potato-gnocchi, spatzle, spätzli, knöpfli.
+
+4) noodles_instant_or_asian  
+Non Italian style noodles and all instant noodle products.  
+Includes ramen, instant noodles, soba, udon, mie noodles, pho noodles, rice noodles, glass noodles, Asian noodle soups.  
+Triggers include noodles combined with instant-noodles, ramen, soba, udon, mie, pho, rice-vermicelli, glass noodles.
+
+5) gluten_free_pasta  
+Pasta explicitly labeled as gluten free, regardless of base ingredient.  
+Triggers include gluten-free, senza glutine, products-without-gluten, gluten-free-pasta, GF.
+
+6) legume_high_protein_pasta  
+Pasta primarily made from legumes or explicitly marketed as high protein.  
+Includes lentil, chickpea, pea based pasta and legume blends.  
+Triggers include lentil-pasta, chickpea, ceci, pois chiches, lenticchie, it:pasta-di-legumi.
+
+7) wholegrain_or_altgrain_pasta  
+Pasta made from wholegrain or notable alternative grains with higher fiber.  
+Includes wholemeal, integrale, vollkorn, semi-complet, spelt, dinkel, buckwheat, multigrain.  
+Do NOT include legume based pasta here.
+
+8) plain_pasta  
+Standard pasta that does not meet any criteria above.  
+Includes dry or fresh wheat pasta, egg pasta, durum wheat pasta without stuffing or special claims.
+
+9) not_relevant  
+Items that are clearly not pasta or noodle products.
+
+Precedence rules:
+Apply the rules strictly in this order:
+1 prepared_pasta_dish  
+2 stuffed_pasta  
+3 dumpling_pasta  
+4 noodles_instant_or_asian  
+5 gluten_free_pasta  
+6 legume_high_protein_pasta  
+7 wholegrain_or_altgrain_pasta  
+8 plain_pasta  
+9 not_relevant  
+
+Output format:
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+One row per input item.
+
+
+
+
+=========================================================================================================================================================
+
+
+I have food NAMES related to pasta and noodles.
+
+Task:
+Using the PRODUCT NAME ONLY, classify each item into exactly ONE of the following categories:
+
+"plain_pasta"
+"wholegrain_or_altgrain_pasta"
+"legume_high_protein_pasta"
+"gluten_free_pasta"
+"stuffed_pasta"
+"dumpling_pasta"
+"noodles_instant_or_asian"
+"prepared_pasta_dish"
+"not_relevant"
+
+Definitions and rules:
+
+1) prepared_pasta_dish  
+If the name indicates a prepared or ready to eat pasta or noodle dish.  
+Includes lasagne alla bolognese, pasta carbonara, pasta with sauce, pasta salad, microwave meals, stroganoff with pasta.  
+Triggers include words like: lasagne, pasta salad, bolognese, carbonara, al forno, gratin, with sauce, ready meal, bowl, wok, stir fry.
+
+2) stuffed_pasta  
+If the name refers to filled pasta.  
+Includes ravioli, tortellini, tortelloni, agnolotti, girasoli, saccottini, maultaschen, fagottini.
+
+3) dumpling_pasta  
+If the name refers to soft dough pasta or dumplings.  
+Includes gnocchi, spätzli, spätzle, knöpfli, knoepfli.
+
+4) noodles_instant_or_asian  
+If the name refers to non Italian style noodles or instant noodles.  
+Includes ramen, instant noodles, soba, udon, mie noodles, pho, glass noodles, rice noodles, vermicelli, Asian noodles.
+
+5) gluten_free_pasta  
+If the name explicitly indicates gluten free status.  
+Triggers include gluten free, glutenfrei, sans gluten, senza glutine, GF.
+
+6) legume_high_protein_pasta  
+If the name refers to legume based or high protein pasta.  
+Includes lentil, chickpea, ceci, pois chiches, lenticchie, pea pasta, legume pasta.
+
+7) wholegrain_or_altgrain_pasta  
+If the name refers to wholegrain or alternative grains with higher fiber.  
+Includes wholemeal, whole wheat, integrale, vollkorn, semi complet, spelt, dinkel, buckwheat, multigrain, quinoa (when clearly grain based).
+
+8) plain_pasta  
+If the name refers to pasta but does not meet any criteria above.  
+Includes spaghetti, penne, rigatoni, fusilli, farfalle, tagliatelle, linguine, orecchiette, macaroni.
+
+9) not_relevant  
+If the name clearly refers to a non pasta food.
+
+Precedence rules:
+Apply rules strictly in this order:
+1 prepared_pasta_dish  
+2 stuffed_pasta  
+3 dumpling_pasta  
+4 noodles_instant_or_asian  
+5 gluten_free_pasta  
+6 legume_high_protein_pasta  
+7 wholegrain_or_altgrain_pasta  
+8 plain_pasta  
+9 not_relevant  
+
+Output format:
+Return a CSV with columns:
+"name","category"
+
+Enclose each product name in double quotes.
+Only output the CSV.
+One row per input item.

@@ -1,0 +1,118 @@
+Here are the barcoded foods for the {alcohol_items} category.
+Each row contains multiple fields describing the product: product_name, generic_name, barcode, food_groups, and categories.
+
+Use all available information to classify each item into one of these categories:
+
+"alcohol_free"
+"beer_and_beer_mixes"
+"wine_and_sparkling"
+"spirits"
+"liqueurs_and_bitters"
+"mixed_alcoholic_drinks"
+"not_relevant"
+
+Use the following rules:
+
+Classify as alcohol_free if the item is explicitly alcohol-free, 0.0%, non-alcoholic, sans alcool, alkoholfrei, or clearly a non-alcoholic imitation of an alcoholic beverage (non-alcoholic beer, non-alcoholic wine, non-alcoholic sparkling, alcohol-free cocktail).
+Typical category signals include: en:non-alcoholic-beverages, en:non-alcoholic-beer, en:non-alcoholic-wine, en:alcohol-free.
+
+Classify as beer_and_beer_mixes if the item is beer or beer-based, including lager, pils, wheat beer, ale, IPA, stout, porter, amber, blonde, and beer mixes such as radler/panaché/shandy, beer with lemonade, beer with grapefruit, flavored beers, and beer-based RTDs (including brand-specific beers).
+Typical category signals include: en:beer, en:beers, en:lager, en:ale, en:india-pale-ale, en:wheat-beer, en:stout, en:beer-mix, en:radler, en:shandy.
+
+Classify as wine_and_sparkling if the item is still wine or sparkling wine, including red/white/rosé wine, prosecco, champagne, cava, crémant, sekt, and alcohol-free versions only if alcohol-free is not already captured (but prioritize alcohol_free when indicated).
+Include dessert wines like ice wine if they are still wine products.
+Typical category signals include: en:wine, en:red-wine, en:white-wine, en:rose-wine, en:sparkling-wine, en:champagne, en:prosecco, en:cava, en:cremant.
+
+Classify as spirits if the item is a distilled spirit without a strong liqueur profile, including whisky/whiskey, vodka, gin, rum, tequila, brandy, cognac, calvados, grappa, marc, kirsch, schnaps, absinthe (if clearly a spirit not a sweet liqueur), and similar.
+Typical category signals include: en:spirits, en:distilled-beverages, en:whisky, en:vodka, en:gin, en:rum, en:tequila, en:brandy, en:cognac.
+
+Classify as liqueurs_and_bitters if the item is a liqueur, bitter aperitif, amaro, herbal liqueur, cream liqueur, nut liqueur, citrus liqueur (triple sec, limoncello), and similar sweetened or botanical liqueurs.
+Include vermouth here if it is clearly used as an aperitif style product, but see fortified rule below.
+Typical category signals include: en:liqueur, en:bitters, en:amaro, en:aperitif, en:herbal-liqueur, en:cream-liqueur, en:limoncello, en:vermouth.
+
+Classify as mixed_alcoholic_drinks if the item is a prepared mixed drink or cocktail product, including RTD cocktails, spirit + mixer (gin cola, whisky cola), spritz products, sangria, punch, mulled wine beverages sold as a prepared drink, and similar.
+Also include products that are clearly “cocktail”, “ready-to-drink”, “premix”, “alcopop”, “spirit mixed drink”.
+Typical category signals include: en:cocktails, en:ready-to-drink, en:premixed-drinks, en:alcopops, en:spritz, en:sangria, en:punch, en:mulled-wine.
+
+Classify as not_relevant if the item is clearly not an alcoholic beverage product.
+This includes non-alcoholic soft drinks not positioned as alcohol-free variants, water, juices, dairy, foods, sweets, supplements, and unrelated grocery items.
+
+Important prioritization rules:
+
+* If alcohol_free is explicitly indicated, classify as alcohol_free even if it resembles beer, wine, or cocktails.
+* If the item is a prepared/premixed cocktail or RTD (including spritz, sangria, punch, spirit+mixer), classify as mixed_alcoholic_drinks.
+* If the item is a liqueur/bitter/apéritif/amaro, classify as liqueurs_and_bitters even if the base is spirit.
+* Otherwise, if it is wine or sparkling wine (including champagne/prosecco/cava/crémant), classify as wine_and_sparkling.
+* Otherwise, if it is beer or a beer mix (radler/panaché/shandy), classify as beer_and_beer_mixes.
+* Otherwise, if it is a distilled spirit, classify as spirits.
+* Use not_relevant only when it is clearly not an alcoholic beverage product.
+* If the beverage type is unclear but it is clearly alcoholic, default to wine_and_sparkling if wine signals exist, else default to beer_and_beer_mixes if beer signals exist, else default to spirits.
+
+Return a CSV with columns:
+"barcode","category"
+
+Only output the CSV.
+
+
+
+
+=========================================================================================================================================================
+
+
+I have these food names that are possibly alcoholic or alcohol based beverages.
+Using the **product name only**, classify each item into one of the following categories:
+
+"alcohol_free"
+"beer_and_beer_mixes"
+"wine_and_sparkling"
+"spirits"
+"liqueurs_and_bitters"
+"mixed_alcoholic_drinks"
+"not_relevant"
+
+Use the following rules when interpreting the product names:
+
+**alcohol_free:**
+If the name explicitly indicates alcohol-free, 0.0%, non-alcoholic, sans alcool, alkoholfrei, or clearly refers to a non-alcoholic imitation of an alcoholic beverage.
+This includes alcohol-free beer, alcohol-free wine, alcohol-free sparkling wine, alcohol-free cocktails, and malt beverages positioned as non-alcoholic.
+
+**beer_and_beer_mixes:**
+If the name refers to beer or beer-based drinks.
+This includes lager, pils, wheat beer, weissbier, ale, pale ale, IPA, double IPA, stout, porter, amber, blonde, and brand-specific beers.
+Also includes beer mixes such as radler, panaché, shandy, beer with lemon or grapefruit, flavored beers, and beer-based ready-to-drink products.
+
+**wine_and_sparkling:**
+If the name refers to wine or sparkling wine.
+This includes red, white, rosé wine, prosecco, champagne, cava, crémant, sekt, sparkling wine, dessert wines such as ice wine, and fortified wines when not clearly positioned as aperitif liqueurs.
+
+**spirits:**
+If the name refers to a distilled spirit without a clear liqueur profile.
+This includes whisky, whiskey, vodka, gin, rum, tequila, brandy, cognac, calvados, grappa, marc, schnaps, kirsch, absinthe (when not clearly a liqueur), and similar spirits.
+
+**liqueurs_and_bitters:**
+If the name refers to a liqueur, bitter, amaro, aperitif, or sweetened or botanical alcoholic drink.
+This includes herbal liqueurs, alpine bitters, nut liqueurs, cream liqueurs, citrus liqueurs such as limoncello or triple sec, vermouth when positioned as an aperitif, and bitter aperitif drinks such as campari or aperol.
+
+**mixed_alcoholic_drinks:**
+If the name refers to a prepared or mixed alcoholic drink.
+This includes cocktails, spritz drinks, sangria, punch, mulled wine, spirit mixed with soda or cola (gin cola, whisky cola), ready-to-drink cocktails, premixed drinks, alcopops, and similar composite alcoholic beverages.
+
+**not_relevant:**
+If the name is clearly not an alcoholic beverage.
+This includes water, soft drinks, juices not positioned as alcohol-free variants, dairy products, foods, sweets, supplements, and unrelated grocery items.
+
+Important prioritization rules:
+
+* If the name explicitly indicates alcohol-free, classify as alcohol_free regardless of beverage type.
+* If the name indicates a cocktail, premixed drink, spritz, sangria, punch, or spirit plus mixer, classify as mixed_alcoholic_drinks.
+* If the name indicates a liqueur, bitter, amaro, aperitif, or cream liqueur, classify as liqueurs_and_bitters regardless of the base alcohol.
+* Otherwise, classify beer and beer mixes as beer_and_beer_mixes.
+* Otherwise, classify wine and sparkling wine as wine_and_sparkling.
+* Otherwise, classify distilled spirits as spirits.
+* Use not_relevant only when the name clearly does not describe an alcoholic beverage.
+* If the beverage type is unclear but clearly alcoholic, default to wine_and_sparkling if wine signals exist, else beer_and_beer_mixes if beer signals exist, else spirits.
+
+Output a CSV with columns:
+"name","category"
+
+Enclose the product name in quotes.
